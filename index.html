@@ -367,6 +367,10 @@ $('#heat').onclick=()=>setHeat(!heatOn);
 /* ---------- rendering ---------- */
 const shield=n=>`<svg class="sh" viewBox="0 0 40 44" aria-hidden="true"><use href="#shield"/><text x="20" y="${String(n).length>2?25:26}" style="font-size:${String(n).length>2?12.5:15}px">${n}</text></svg>`;
 function renderStats(){
+ if(location.hash==='#usbr'&&U.length){
+  const m=U.filter(r=>r.mi),tot=m.reduce((a,r)=>a+r.mi,0),got=m.reduce((a,r)=>a+r.covMi,0),rid=U.filter(uridden).length,full=U.filter(ucomplete).length;
+  const cells=[[rid+' / '+U.length,'US Bike Routes ridden',rid/U.length],[full,'Routes complete',full/U.length],[fmt(got,0)+' mi','of '+fmt(tot,0)+' mi ridden',got/tot],[rides.filter(x=>(x.uroutes||[]).length).length,'Rides on US Bike Routes',null]];
+  $('#nums').innerHTML=cells.map(([b,s,m])=>`<div class="num"><b>${esc(b)}</b><span>${esc(s)}</span>${m==null?'':`<div class="meter"><i style="width:${(m*100).toFixed(1)}%"></i></div>`}</div>`).join('');return}
  const mapped=R.filter(r=>r.mi),tot=mapped.reduce((a,r)=>a+r.mi,0),gps=mapped.reduce((a,r)=>a+r.covMi,0);
  const rid=R.filter(ridden).length,full=R.filter(complete).length;
  const cells=[[rid+' / '+R.length,'Routes ridden',rid/R.length],[full,'Routes complete',full/R.length],[fmt(gps,0)+' mi','of '+fmt(tot,0)+' mi ridden',gps/tot],[rides.length,'Rides synced · '+ago(sstate.lastSync),null]];
@@ -436,8 +440,8 @@ async function poll(t0){
  polling=false;btn.disabled=false}
 async function reloadData(){
  const [m,rd,s,u]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json'),loadData('data/usbr.json').catch(()=>({routes:{}}))]);
- usbr=u.routes||{};for(const k in usbr){const v=usbr[k];usbr[k]={tier:v.tier||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}if(U.length){urecompute();for(const r of U)udrawCov(r)}
- meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
+ usbr=u.routes||{};for(const k in usbr){const v=usbr[k];usbr[k]={tier:v.tier||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}
+ meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);if(U.length){urecompute();for(const r of U)udrawCov(r)}renderAll()}
 
 /* ---------- setup panel ---------- */
 function openSetup(){const p=$('#setup');p.hidden=false;$('#gear').setAttribute('aria-expanded','true');$('#s-repo').value=repo();$('#s-tok').value='';$('#s-tok').placeholder=tok()?'Saved (enter a new one to replace)':'github_pat_…';$('#s-repo').focus()}
@@ -555,7 +559,7 @@ const ucard=r=>`<button class="tc${uridden(r)?'':' dim'}" draggable="${canEdit()
 function renderUsbr(){
  if($('#v-usbr').hidden||!U.length)return;
  const rid=U.filter(uridden),tot=U.reduce((a,r)=>a+r.mi,0),got=U.reduce((a,r)=>a+r.covMi,0),pend=(sstate.rematch||[]).length;
- $('#u-sum').textContent=`${rid.length} of ${U.length} routes ridden · ${U.filter(ucomplete).length} complete · ${fmt(got,0)} of ${fmt(tot,0)} mi.`+(pend?` ${pend} older rides are still being re-checked for these routes; press Refresh to continue.`:'');
+ $('#u-sum').textContent='The U.S. Bicycle Route System, coloured in from the same Strava rides.'+(pend?` ${pend} older rides are still being re-checked for these routes; press Refresh to continue.`:'');renderStats();
  $('#usbrboard').innerHTML=TIERS.map(t=>{const a=U.filter(r=>ust(r.n).tier===t).sort((x,y)=>upct(y)-upct(x));return `<div class="tr"><div class="tl" style="background:${TCOL[t]}">${t}<small>${a.length}</small></div><div class="tz" data-ut="${t}">${a.map(ucard).join('')}</div></div>`}).join('')
   +(()=>{const a=rid.filter(r=>!ust(r.n).tier).sort((x,y)=>y.covMi-x.covMi);return `<div class="tr"><div class="tl w" style="background:var(--road)">Not ranked<small>${a.length}</small></div><div class="tz" data-ut="">${a.map(ucard).join('')}</div></div>`})();
  const todo=U.filter(r=>!uridden(r)&&!ust(r.n).tier);
@@ -585,7 +589,7 @@ $('#udetail').addEventListener('click',e=>{if(e.target.id==='udx'){usel=null;uhi
  uedit(usel,{skip:[...cur]});uhighlight(uById.get(usel))});
 $('#udetail').addEventListener('change',e=>{if(e.target.id==='u-tier'&&usel)uedit(usel,{tier:e.target.value})});
 $('#udetail').addEventListener('input',e=>{if(e.target.id!=='u-notes'||!usel)return;usbr[usel]={...ust(usel),notes:e.target.value};queueUsbrSave()});
-function route(){const h=location.hash,t=h==='#tiers',u=h==='#usbr';$('#v-map').hidden=t||u;$('#v-tiers').hidden=!t;$('#v-usbr').hidden=!u;$('#t-map').setAttribute('aria-current',t||u?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#t-usbr').setAttribute('aria-current',u?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(u){loadUsbr().then(()=>{umap.invalidateSize();renderUsbr()}).catch(e=>{$('#u-sum').textContent='Couldn’t load US Bike Routes: '+e.message})}else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
+function route(){const h=location.hash,t=h==='#tiers',u=h==='#usbr';if(R.length)renderStats();$('#v-map').hidden=t||u;$('#v-tiers').hidden=!t;$('#v-usbr').hidden=!u;$('#t-map').setAttribute('aria-current',t||u?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#t-usbr').setAttribute('aria-current',u?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(u){loadUsbr().then(()=>{umap.invalidateSize();renderUsbr()}).catch(e=>{$('#u-sum').textContent='Couldn’t load US Bike Routes: '+e.message})}else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
 addEventListener('hashchange',route);
 
 /* ---------- boot ---------- */
