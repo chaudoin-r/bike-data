@@ -69,6 +69,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 .leaflet-container{font:inherit;background:var(--sea)}
 .leaflet-tooltip{font:600 13px/1.3 Overpass,sans-serif}
 .legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:grid;gap:3px}
+.lg-keys{display:grid;gap:3px}.lg-tiers{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.lg-tiers b{display:inline-grid;place-items:center;width:22px;height:20px;border-radius:4px;color:#fff;font-size:12px}
+.lg-btns{display:flex;flex-wrap:wrap;gap:6px}
+.legend .lg-mode[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .legend button{margin-top:4px;min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:600 13px Overpass,sans-serif;padding:0 12px;color:var(--ink)}
 .legend button[aria-pressed=true]{background:#fc5200;border-color:#fc5200;color:#fff}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
@@ -127,7 +131,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 <main class="main band" style="padding-bottom:0">
  <div class="mapwrap">
   <div id="map" aria-label="Map of California state routes"></div>
-  <div class="legend"><span><i aria-hidden="true" style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i aria-hidden="true" style="background:var(--road);height:2px"></i>Not yet</span><button id="heat" aria-pressed="false">Strava global heatmap</button></div>
+  <div class="legend"><div class="lg-keys"></div><div class="lg-btns"><button class="lg-mode" aria-pressed="true">Colour by tier</button><button id="heat" aria-pressed="false">Strava global heatmap</button></div></div>
  </div>
  <aside class="side">
   <section id="detail" hidden></section>
@@ -223,7 +227,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
  <p id="u-sum">Loading the U.S. Bicycle Route System…</p>
  <div class="main" style="padding:0 0 28px">
   <div class="mapwrap"><div id="umap" aria-label="Map of U.S. Bicycle Routes"></div>
-   <div class="legend"><span><i aria-hidden="true" style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i aria-hidden="true" style="background:var(--road);height:2px"></i>Not yet</span></div></div>
+   <div class="legend"><div class="lg-keys"></div><div class="lg-btns"><button class="lg-mode" aria-pressed="true">Colour by tier</button></div></div></div>
   <aside class="side">
    <section id="udetail" class="detail" hidden></section>
    <div class="tools">
@@ -251,6 +255,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TIERS=['S','A','B','C','D','F'],PRIOS=['Top Priority','High Priority','Mid Priority','Low Priority','No Interest'];
+const TCOL={S:'#d94a0a',A:'#e9822b',B:'#d9a52a',C:'#6fa34f',D:'#3c8a83',F:'#66768a'};
 const LS={tok:'casr-gh-token',repo:'casr-gh-repo'};
 let usbr={},R=[],byN=new Map(),meta={},rides=[],sstate={},sel=null,filt='all',map=null,rend=null,colors={},showAll=false;
 const lsGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
@@ -320,9 +325,23 @@ function runs(r,keep){const out=[];let cur=null;
  return out}
 
 /* ---------- map ---------- */
-function readColors(){const p=document.createElement('i');document.body.appendChild(p);for(const k of ['poppy','soft','road','green','land','county','ink']){p.style.color='var(--'+k+')';colors[k]=getComputedStyle(p).color}p.remove()}
+function readColors(){const p=document.createElement('i');document.body.appendChild(p);for(const k of ['poppy','soft','road','green','land','county','ink','mute']){p.style.color='var(--'+k+')';colors[k]=getComputedStyle(p).color}p.remove()}
 let heatOn=false,heatL=null;
-function baseStyle(r){return complete(r)?{color:colors.poppy,weight:4,opacity:1}:heatOn?{color:'#9fb0a6',weight:1.2,opacity:.45}:{color:colors.road,weight:1.6,opacity:1}}
+let byTier=true;try{byTier=localStorage.getItem('casr-color')!=='progress'}catch{}
+// shared line styling: tier mode colours a route by its tier, thick where ridden
+function lineBase(tier,done){const tc=byTier&&TCOL[tier];
+ if(done)return{color:tc||(byTier?colors.mute:colors.poppy),weight:4.5,opacity:1};
+ if(tc)return{color:tc,weight:2,opacity:.55};
+ return heatOn?{color:'#9fb0a6',weight:1.2,opacity:.45}:{color:colors.road,weight:1.6,opacity:1}}
+const lineOver=tier=>(byTier?(TCOL[tier]||colors.mute):colors.poppy);
+function renderLegends(){
+ const keys=byTier?`<span class="lg-tiers" aria-label="Tier colours">${TIERS.map(t=>`<b style="background:${TCOL[t]}">${t}</b>`).join('')}</span><span><i aria-hidden="true" style="background:var(--mute);height:5px"></i>Not ranked</span><span>Thick = ridden, thin = not yet</span>`
+  :`<span><i aria-hidden="true" style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i aria-hidden="true" style="background:var(--road);height:2px"></i>Not yet</span>`;
+ for(const k of document.querySelectorAll('.lg-keys'))k.innerHTML=keys;
+ for(const b of document.querySelectorAll('.lg-mode'))b.setAttribute('aria-pressed',byTier)}
+function setColorMode(t){byTier=t;try{localStorage.setItem('casr-color',t?'tier':'progress')}catch{}renderLegends();for(const r of R)drawCov(r);for(const r of U)udrawCov(r)}
+for(const b of document.querySelectorAll('.lg-mode'))b.onclick=()=>setColorMode(!byTier);
+function baseStyle(r){return lineBase(st(r).tier,complete(r))}
 function drawMap(ca){
  readColors();
  map=L.map('map',{zoomSnap:.25,preferCanvas:true,minZoom:5,maxZoom:15});
@@ -346,9 +365,9 @@ function drawCov(r){
  if(r.over){r.over.remove();r.over=null}
  r.base.setStyle(baseStyle(r));
  if(complete(r)||!r.covMi)return;
- r.over=L.polyline(runs(r,i=>r.cov[i]),{color:colors.poppy,weight:4.5,renderer:rend,lineCap:'round',interactive:false}).addTo(map);
+ r.over=L.polyline(runs(r,i=>r.cov[i]),{color:lineOver(st(r).tier),weight:4.5,renderer:rend,lineCap:'round',interactive:false}).addTo(map);
 }
-function restyle(){if(!map)return;readColors();if(!heatOn){drawMap.land.setStyle({color:colors.green,fillColor:colors.land});drawMap.cty.setStyle({color:colors.county})}for(const r of R)drawCov(r);if(sel)highlight(byN.get(sel))}
+function restyle(){if(!map)return;readColors();if(!heatOn){drawMap.land.setStyle({color:colors.green,fillColor:colors.land});drawMap.cty.setStyle({color:colors.county})}for(const r of R)drawCov(r);for(const r of U)udrawCov(r);if(sel)highlight(byN.get(sel))}
 new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
 let haloL=null;
@@ -470,7 +489,6 @@ $('#detail').addEventListener('input',e=>{if(e.target.id!=='d-notes'||!sel)retur
 
 
 /* ---------- tier list ---------- */
-const TCOL={S:'#d94a0a',A:'#e9822b',B:'#d9a52a',C:'#6fa34f',D:'#3c8a83',F:'#66768a'};
 const card=r=>`<button class="tc${ridden(r)?'':' dim'}" draggable="${canEdit()}" data-n="${r.n}">${shield(r.n)}<span><b>${esc(r.loc)}</b><small>${r.covMi?(pct(r)<.005?'<1':Math.round(pct(r)*100))+'% ridden':r.mi?'Not ridden on Strava':'Route retired'}</small></span></button>`;
 function renderTiers(){
  if($('#v-tiers').hidden)return;
@@ -518,7 +536,7 @@ function loadUsbr(){if(uLoading)return uLoading;uLoading=(async()=>{
 function urecompute(){for(const r of U){if(r.cov)r.cov.fill(0);r.covMi=0}
  for(const ride of rides)for(const k in (ride.uhits||{})){const r=uById.get(k);if(!r||!r.cov||uskipped(k,ride.id))continue;for(const i of fromRanges(ride.uhits[k]))if(i<r.cov.length)r.cov[i]=1}
  for(const r of U)if(r.cov){let m=0;for(let i=0;i<r.cov.length;i++)if(r.cov[i])m+=r.sl[i];r.covMi=m}}
-function ubase(r){return ucomplete(r)?{color:colors.poppy,weight:4}:{color:colors.road,weight:1.6}}
+function ubase(r){return lineBase(ust(r.n).tier,ucomplete(r))}
 function drawUmap(us){
  readColors();umap=L.map('umap',{zoomSnap:.25,preferCanvas:true,minZoom:3,maxZoom:15});
  umap.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors · US Census');
@@ -532,7 +550,7 @@ function drawUmap(us){
   r.base.on('click',()=>uselect(r.n,false))}
  for(const r of U)udrawCov(r)}
 function udrawCov(r){if(!umap||!r.parts.length)return;if(r.over){r.over.remove();r.over=null}r.base.setStyle(ubase(r));if(ucomplete(r)||!r.covMi)return;
- r.over=L.polyline(runs(r,i=>r.cov[i]),{color:colors.poppy,weight:4.5,renderer:urend,lineCap:'round',interactive:false}).addTo(umap)}
+ r.over=L.polyline(runs(r,i=>r.cov[i]),{color:lineOver(ust(r.n).tier),weight:4.5,renderer:urend,lineCap:'round',interactive:false}).addTo(umap)}
 function uhighlight(r){if(uhalo){uhalo.remove();uhalo=null}if(!umap||!r||!r.parts.length)return;uhalo=L.polyline(r.parts,{color:colors.green,weight:11,opacity:.45,renderer:urend,interactive:false}).addTo(umap);uhalo.bringToBack();uland.bringToBack()}
 function urow(r){const s=ust(r.n),p=upct(r);
  const sub=!r.mi?'Not in the OpenStreetMap data':ucomplete(r)?fmt(r.mi)+' mi · complete':r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi':fmt(r.mi)+' mi';
@@ -595,7 +613,7 @@ addEventListener('hashchange',route);
 /* ---------- boot ---------- */
 (async()=>{try{
  const [ca,d]=await Promise.all([fetch('ca.json').then(r=>r.json()),getJSON('routes.json','Loading the highway network')]);
- decodeRoutes(d);route();
+ decodeRoutes(d);renderLegends();route();
  if(window.L)drawMap(ca);else status('Map library didn’t load; the list still works.');
  await reloadData();
  $('#sync').disabled=false;
