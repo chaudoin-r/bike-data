@@ -69,6 +69,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .leaflet-container{font:inherit;background:var(--sea)}
 .leaflet-tooltip{font:600 13px/1.3 Overpass,sans-serif}
 .legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:grid;gap:3px}
+.legend button{margin-top:4px;min-height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:600 13px Overpass,sans-serif;padding:0 12px;color:var(--ink)}
+.legend button[aria-pressed=true]{background:#fc5200;border-color:#fc5200;color:#fff}
 .legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .side{display:flex;flex-direction:column;height:min(78vh,820px);min-height:420px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
@@ -125,7 +127,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 <main class="main band" style="padding-bottom:0">
  <div class="mapwrap">
   <div id="map" aria-label="Map of California state routes"></div>
-  <div class="legend" aria-hidden="true"><span><i style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i style="background:var(--road);height:2px"></i>Not yet</span></div>
+  <div class="legend"><span><i aria-hidden="true" style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i aria-hidden="true" style="background:var(--road);height:2px"></i>Not yet</span><button id="heat" aria-pressed="false">Strava global heatmap</button></div>
  </div>
  <aside class="side">
   <section id="detail" hidden></section>
@@ -225,7 +227,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
  <div class="tb" id="usbrtodo"></div>
 </section>
 <div id="pick" hidden></div>
-<footer class="band" style="padding-top:0">Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. Only outdoor bike rides in California are synced.</footer>
+<footer class="band" style="padding-top:0">Optional heatmap layer: Strava Global Heatmap, public low-resolution tiles. Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. Only outdoor bike rides in California are synced.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -303,15 +305,17 @@ function runs(r,keep){const out=[];let cur=null;
  return out}
 
 /* ---------- map ---------- */
-function readColors(){const p=document.createElement('i');document.body.appendChild(p);for(const k of ['poppy','soft','road','green','land','county']){p.style.color='var(--'+k+')';colors[k]=getComputedStyle(p).color}p.remove()}
-function baseStyle(r){return complete(r)?{color:colors.poppy,weight:4}:{color:colors.road,weight:1.6}}
+function readColors(){const p=document.createElement('i');document.body.appendChild(p);for(const k of ['poppy','soft','road','green','land','county','ink']){p.style.color='var(--'+k+')';colors[k]=getComputedStyle(p).color}p.remove()}
+let heatOn=false,heatL=null;
+function baseStyle(r){return complete(r)?{color:colors.poppy,weight:4,opacity:1}:heatOn?{color:'#9fb0a6',weight:1.2,opacity:.45}:{color:colors.road,weight:1.6,opacity:1}}
 function drawMap(ca){
  readColors();
  map=L.map('map',{zoomSnap:.25,preferCanvas:true,minZoom:5,maxZoom:15});
  map.attributionControl.setPrefix(false).addAttribution('Caltrans SHN · US Census');
- rend=L.canvas({padding:.4,tolerance:7});
- const land=L.geoJSON(ca.state,{style:()=>({color:colors.green,weight:1.4,fillColor:colors.land,fillOpacity:1}),interactive:false,renderer:rend}).addTo(map);
- drawMap.cty=L.geoJSON(ca.counties,{style:()=>({color:colors.county,weight:1}),interactive:false,renderer:rend}).addTo(map);
+ map.createPane('heat').style.zIndex=410;map.createPane('roads').style.zIndex=420;map.getPane('heat').style.pointerEvents='none';
+ const landRend=L.canvas({padding:.4});rend=L.canvas({padding:.4,tolerance:7,pane:'roads'});
+ const land=L.geoJSON(ca.state,{style:()=>({color:colors.green,weight:1.4,fillColor:colors.land,fillOpacity:1}),interactive:false,renderer:landRend}).addTo(map);
+ drawMap.cty=L.geoJSON(ca.counties,{style:()=>({color:colors.county,weight:1}),interactive:false,renderer:landRend}).addTo(map);
  if($('#map').offsetWidth)map.fitBounds(land.getBounds(),{padding:[10,10]});else{map.setView([37.3,-119.4],6);drawMap.needFit=true}map.setMaxBounds(land.getBounds().pad(.6));
  drawMap.land=land;
  for(const r of R){if(!r.parts.length)continue;
@@ -320,6 +324,7 @@ function drawMap(ca){
   r.base.on('click',()=>select(r.n,false));
  }
  for(const r of R)drawCov(r);
+ try{if(localStorage.getItem('casr-heat'))setHeat(true)}catch{}
 }
 function drawCov(r){
  if(!map||!r.parts.length)return;
@@ -328,11 +333,21 @@ function drawCov(r){
  if(complete(r)||!r.covMi)return;
  r.over=L.polyline(runs(r,i=>r.cov[i]),{color:colors.poppy,weight:4.5,renderer:rend,lineCap:'round',interactive:false}).addTo(map);
 }
-function restyle(){if(!map)return;readColors();drawMap.land.setStyle({color:colors.green,fillColor:colors.land});drawMap.cty.setStyle({color:colors.county});for(const r of R)drawCov(r);if(sel)highlight(byN.get(sel))}
+function restyle(){if(!map)return;readColors();if(!heatOn){drawMap.land.setStyle({color:colors.green,fillColor:colors.land});drawMap.cty.setStyle({color:colors.county})}for(const r of R)drawCov(r);if(sel)highlight(byN.get(sel))}
 new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
 let haloL=null;
 function highlight(r){if(haloL){haloL.remove();haloL=null}if(!map||!r||!r.parts.length)return;haloL=L.polyline(r.parts,{color:colors.green,weight:11,opacity:.45,renderer:rend,interactive:false}).addTo(map);haloL.bringToBack();drawMap.land.bringToBack()}
+
+function setHeat(on){heatOn=on;$('#heat').setAttribute('aria-pressed',on);try{localStorage.setItem('casr-heat',on?'1':'')}catch{}
+ if(!map)return;
+ if(on&&!heatL){let ok=0,bad=0;heatL=L.tileLayer('https://heatmap-external-{s}.strava.com/tiles/ride/hot/{z}/{x}/{y}.png',{subdomains:'abc',maxNativeZoom:11,maxZoom:15,opacity:.9,pane:'heat',attribution:'Heatmap © Strava'});
+  heatL.on('tileload',()=>ok++);heatL.on('tileerror',()=>{if(++bad===6&&!ok)toast('Strava’s heatmap tiles aren’t loading right now.')})}
+ if(on)heatL.addTo(map);else if(heatL)heatL.remove();
+ drawMap.land.setStyle(on?{fillColor:'#121a16',color:'#2f6b4a'}:{fillColor:colors.land,color:colors.green});drawMap.cty.setStyle({color:on?'#24302a':colors.county});
+ for(const r of R)if(r.base)r.base.setStyle(baseStyle(r));
+ if(on&&map.getZoom()>11)status('Heatmap is low-resolution past this zoom (Strava only shares zoom 11 without login).')}
+$('#heat').onclick=()=>setHeat(!heatOn);
 
 /* ---------- rendering ---------- */
 const shield=n=>`<svg class="sh" viewBox="0 0 40 44" aria-hidden="true"><use href="#shield"/><text x="20" y="${String(n).length>2?25:26}" style="font-size:${String(n).length>2?12.5:15}px">${n}</text></svg>`;
