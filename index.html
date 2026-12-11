@@ -436,8 +436,8 @@ async function poll(t0){
  polling=false;btn.disabled=false}
 async function reloadData(){
  const [m,rd,s,u]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json'),loadData('data/usbr.json').catch(()=>({routes:{}}))]);
- usbr=u.routes||{};for(const k in usbr){const v=usbr[k];usbr[k]={tier:v.tier||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.length?{skip:v.skip.map(String)}:{})}}if(U.length){urecompute();for(const r of U)udrawCov(r)}
- meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.length?{skip:v.skip.map(String)}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
+ usbr=u.routes||{};for(const k in usbr){const v=usbr[k];usbr[k]={tier:v.tier||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}if(U.length){urecompute();for(const r of U)udrawCov(r)}
+ meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.filter(x=>x&&x!=='undefined').length?{skip:v.skip.map(String).filter(x=>x&&x!=='undefined')}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
 
 /* ---------- setup panel ---------- */
 function openSetup(){const p=$('#setup');p.hidden=false;$('#gear').setAttribute('aria-expanded','true');$('#s-repo').value=repo();$('#s-tok').value='';$('#s-tok').placeholder=tok()?'Saved (enter a new one to replace)':'github_pat_…';$('#s-repo').focus()}
@@ -456,7 +456,7 @@ $('#filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.da
 $('#rides').onclick=e=>{if(e.target.id==='more'){showAll=!showAll;renderRides()}};
 $('#detail').addEventListener('click',e=>{if(e.target.id==='dx'){sel=null;highlight(null);renderList();renderDetail();return}
  const b=e.target.closest('[data-skip],#d-skipall');if(!b||!sel||!canEdit())return;const r=byN.get(sel),cur=new Set(st(r).skip);
- if(b.id==='d-skipall')for(const x of rides)if(x.hits&&x.hits[sel])cur.add(String(x.id));
+ if(b.id==='d-skipall'){for(const x of rides)if(x.hits&&x.hits[sel])cur.add(String(x.id))}
  else{const id=String(b.dataset.skip);cur.has(id)?cur.delete(id):cur.add(id)}
  const m={...st(r),skip:[...cur]};if(!m.skip.length)delete m.skip;meta[sel]=m;recompute();drawCov(r);highlight(r);renderAll();status('Saving…');queueMetaSave()});
 $('#detail').addEventListener('change',e=>{if(!sel)return;const id=e.target.id;
@@ -581,7 +581,7 @@ $('#uq').oninput=renderUlist;$('#usort').onchange=renderUlist;
 $('#ufilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;ufilt=b.dataset.f;for(const x of $('#ufilt').children)x.setAttribute('aria-pressed',x===b);renderUlist()};
 $('#udetail').addEventListener('click',e=>{if(e.target.id==='udx'){usel=null;uhighlight(null);renderUlist();renderUdetail();return}
  const b=e.target.closest('[data-skip],#u-skipall');if(!b||!usel||!canEdit())return;const cur=new Set(ust(usel).skip);
- if(b.id==='u-skipall')for(const x of rides)if(x.uhits&&x.uhits[usel])cur.add(String(x.id));else{const id=String(b.dataset.skip);cur.has(id)?cur.delete(id):cur.add(id)}
+ if(b.id==='u-skipall'){for(const x of rides)if(x.uhits&&x.uhits[usel])cur.add(String(x.id))}else{const id=String(b.dataset.skip);cur.has(id)?cur.delete(id):cur.add(id)}
  uedit(usel,{skip:[...cur]});uhighlight(uById.get(usel))});
 $('#udetail').addEventListener('change',e=>{if(e.target.id==='u-tier'&&usel)uedit(usel,{tier:e.target.value})});
 $('#udetail').addEventListener('input',e=>{if(e.target.id!=='u-notes'||!usel)return;usbr[usel]={...ust(usel),notes:e.target.value};queueUsbrSave()});
