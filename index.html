@@ -65,7 +65,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 <style>
 .main{max-width:1400px;margin:auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-top:28px}
 .mapwrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);height:min(78vh,820px);min-height:420px}
-#map{position:absolute;inset:0;background:var(--sea)}
+#map,#umap{position:absolute;inset:0;background:var(--sea)}
 .leaflet-container{font:inherit;background:var(--sea)}
 .leaflet-tooltip{font:600 13px/1.3 Overpass,sans-serif}
 .legend{position:absolute;left:10px;bottom:10px;z-index:500;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:grid;gap:3px}
@@ -141,13 +141,13 @@ button,select,input,textarea{font:inherit;color:inherit}
 </main>
 
 <style>
-#detail .rr{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+#udetail .rr,#detail .rr{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .rrh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
-#detail ul{list-style:none;margin:6px 0 0;padding:0;max-height:180px;overflow-y:auto}
-#detail li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-#detail li span{display:flex;flex-direction:column}#detail li small{color:var(--mute)}
-#detail li.off a{text-decoration:line-through;color:var(--mute)}
-#detail{padding:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--poppy) 7%,var(--card))}
+#udetail ul,#detail ul{list-style:none;margin:6px 0 0;padding:0;max-height:180px;overflow-y:auto}
+#udetail li,#detail li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+#detail li span,#udetail li span{display:flex;flex-direction:column}#detail li small,#udetail li small{color:var(--mute)}
+#udetail li.off a,#detail li.off a{text-decoration:line-through;color:var(--mute)}
+#detail,#udetail{padding:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--poppy) 7%,var(--card))}
 .dh{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:12px;align-items:center}
 .dh .sh{width:48px;height:53px}
 .dh h2{margin:0;font-size:22px;line-height:1.1}
@@ -176,7 +176,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 </style>
 <section class="log band">
  <h2>Ride log</h2>
- <p>Synced bike rides that touched a state route, with the miles of new road each one added.</p>
+ <p>Synced bike rides that touched a state route or US Bike Route, with the new state-route miles each one added.</p>
  <div id="rides"><div class="empty">No rides synced yet.</div></div>
 </section>
 </div>
@@ -195,7 +195,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 .tz:empty::after{content:"Drag routes here";color:var(--mute);font-size:14px;align-self:center;padding-left:6px}
 .tc{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;max-width:260px;text-align:start}
 .tc:hover{border-color:var(--green)}
-.tc .us text{fill:#1a1a1a!important;font:800 14px Overpass,sans-serif;text-anchor:middle}
+.us text{fill:#1a1a1a!important;font:800 14px Overpass,sans-serif;text-anchor:middle}
 .tc .sh{width:34px;height:37px;grid-row:auto;flex:none}
 .tc span{display:flex;flex-direction:column;line-height:1.2;font-size:14px;font-weight:600;overflow:hidden}
 .tc span small{color:var(--mute);font-weight:400;font-size:12px}
@@ -220,14 +220,29 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 </section>
 <section id="v-usbr" class="band" hidden>
  <h2>US Bike Routes</h2>
- <p id="u-sum">Routes of the U.S. Bicycle Route System. Tap a route to mark it ridden or complete, rank it, or add notes; drag it between rows to re-rank.</p>
+ <p id="u-sum">Loading the U.S. Bicycle Route System…</p>
+ <div class="main" style="padding:0 0 28px">
+  <div class="mapwrap"><div id="umap" aria-label="Map of U.S. Bicycle Routes"></div>
+   <div class="legend"><span><i aria-hidden="true" style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i aria-hidden="true" style="background:var(--road);height:2px"></i>Not yet</span></div></div>
+  <aside class="side">
+   <section id="udetail" class="detail" hidden></section>
+   <div class="tools">
+    <input id="uq" type="search" placeholder="Search by number or state" aria-label="Search US bike routes">
+    <div class="seg" id="ufilt"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="ridden">Ridden</button><button aria-pressed="false" data-f="todo">Not yet</button><button aria-pressed="false" data-f="done">Complete</button></div>
+    <div class="row2"><select id="usort" aria-label="Sort US bike routes"><option value="num">Route number</option><option value="pct">Most complete</option><option value="len">Longest</option><option value="tier">Tier (S to F)</option></select><small id="ucount"></small></div>
+   </div>
+   <div id="ulist"></div>
+  </aside>
+ </div>
+ <h2>Tier list</h2>
+ <p>Your ranked US Bike Routes. Drag a route to another row, or tap it to pick a tier.</p>
  <div class="tb" id="usbrboard"></div>
  <h2>Not ridden yet</h2>
- <p>Drag a route up into a tier once you've ridden some of it.</p>
+ <p>No Strava miles on these yet. You can still rank one by dragging it up.</p>
  <div class="tb" id="usbrtodo"></div>
 </section>
 <div id="pick" hidden></div>
-<footer class="band" style="padding-top:0">Optional heatmap layer: Strava Global Heatmap, public low-resolution tiles. Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. Only outdoor bike rides in California are synced.</footer>
+<footer class="band" style="padding-top:0">Optional heatmap layer: Strava Global Heatmap, public low-resolution tiles. Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. US Bike Routes: OpenStreetMap (USBRS relations), cut into 0.2-mile stretches. Only outdoor bike rides in the US are synced.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -385,10 +400,10 @@ function renderDetail(){
  ${canEdit()?'':'<p style="margin:10px 0 0;font-size:13px;color:var(--mute)">View only. Add a GitHub token to edit.</p>'}`;
 }
 function renderRides(){
- const a=rides.filter(x=>(x.routes||[]).length);
- if(!a.length){$('#rides').innerHTML=`<div class="empty">${rides.length?rides.length+' rides synced, none on a state route yet.':'No rides synced yet. Press “Refresh from Strava”.'}${sstate.note?' '+esc(sstate.note):''}</div>`;return}
+ const a=rides.filter(x=>(x.routes||[]).length||(x.uroutes||[]).length);
+ if(!a.length){$('#rides').innerHTML=`<div class="empty">${rides.length?rides.length+' rides synced, none on a state route or US Bike Route yet.':'No rides synced yet. Press “Refresh from Strava”.'}${sstate.note?' '+esc(sstate.note):''}</div>`;return}
  const shown=showAll?a:a.slice(0,50);
- $('#rides').innerHTML=(sstate.note?`<p style="color:var(--poppy);font-weight:600;margin:0 0 10px">${esc(sstate.note)}</p>`:'')+`<table class="stack"><thead><tr><th>Date</th><th>Ride</th><th>Routes touched</th><th style="text-align:end">Distance</th><th style="text-align:end">New road</th></tr></thead><tbody>${shown.map(x=>`<tr><td style="white-space:nowrap">${esc(x.date)}</td><td><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${x.routes.map(n=>'SR '+esc(n)).join(', ')}</td><td class="n">${fmt(x.mi)} mi</td><td class="n">${fmt(x.newMi)} mi</td></tr>`).join('')}</tbody></table>`+(a.length>50?`<p><button class="rm" id="more">${showAll?'Show fewer':'Show all '+a.length+' rides'}</button></p>`:'');
+ $('#rides').innerHTML=(sstate.note?`<p style="color:var(--poppy);font-weight:600;margin:0 0 10px">${esc(sstate.note)}</p>`:'')+`<table class="stack"><thead><tr><th>Date</th><th>Ride</th><th>Routes touched</th><th style="text-align:end">Distance</th><th style="text-align:end">New SR miles</th></tr></thead><tbody>${shown.map(x=>`<tr><td style="white-space:nowrap">${esc(x.date)}</td><td><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${[...(x.routes||[]).map(n=>'SR '+esc(n)),...(x.uroutes||[]).map(n=>'USBR '+esc(n))].join(', ')}</td><td class="n">${fmt(x.mi)} mi</td><td class="n">${fmt(x.newMi)} mi</td></tr>`).join('')}</tbody></table>`+(a.length>50?`<p><button class="rm" id="more">${showAll?'Show fewer':'Show all '+a.length+' rides'}</button></p>`:'');
 }
 const renderAll=()=>{renderStats();renderList();renderDetail();renderRides();renderTiers();renderUsbr()};
 function select(n,zoom=true){sel=n;const r=byN.get(n);highlight(r);renderList();renderDetail();
@@ -421,7 +436,7 @@ async function poll(t0){
  polling=false;btn.disabled=false}
 async function reloadData(){
  const [m,rd,s,u]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json'),loadData('data/usbr.json').catch(()=>({routes:{}}))]);
- usbr=u.routes||{};
+ usbr=u.routes||{};for(const k in usbr){const v=usbr[k];usbr[k]={tier:v.tier||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.length?{skip:v.skip.map(String)}:{})}}if(U.length){urecompute();for(const r of U)udrawCov(r)}
  meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.length?{skip:v.skip.map(String)}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
 
 /* ---------- setup panel ---------- */
@@ -480,39 +495,97 @@ function openPick(c){const n=+c.dataset.n,r=byN.get(n),s=st(r),p=$('#pick'),ed=c
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#pick').hidden=true});
 
 /* ---------- US Bike Routes ---------- */
-const ust=k=>({states:'',done:false,full:false,tier:'',notes:'',...(usbr[k]||{})});
+let U=[],uById=new Map(),umap=null,urend=null,usel=null,ufilt='all',uLoading=null,uland=null,uhalo=null;
+const ust=k=>{const m=usbr[k]||{};return{tier:m.tier||'',notes:m.notes||'',skip:Array.isArray(m.skip)?m.skip:[]}};
+const uskipped=(k,id)=>{const m=usbr[k];return !!(m&&Array.isArray(m.skip)&&m.skip.includes(String(id)))};
+const ucomplete=r=>r.mi>0&&r.covMi/r.mi>=DONE,upct=r=>ucomplete(r)?1:r.mi?Math.min(1,r.covMi/r.mi):0,uridden=r=>r.covMi>0;
+const unum=k=>parseInt(k)||0;
 const usign=k=>`<svg class="sh us" viewBox="0 0 40 44" aria-hidden="true"><use href="#usbrs"/><text x="20" y="37" style="font-size:${String(k).length>2?12:15}px">${esc(k)}</text></svg>`;
-const ucard=k=>{const s=ust(k);return `<button class="tc" draggable="${canEdit()}" data-u="${esc(k)}">${usign(k)}<span><b>USBR ${esc(k)}${s.states?' · '+esc(s.states):''}</b><small>${s.full?'Complete':s.done?'Ridden':'Not ridden'}${s.notes?' · '+esc(s.notes):''}</small></span></button>`};
+const ustates=r=>r.states&&r.states.length?r.states.join(', '):'';
+const upctTxt=r=>r.covMi?(ucomplete(r)?'100%':(upct(r)<.005?'<1':Math.round(upct(r)*100))+'%'):'';
+function loadUsbr(){if(uLoading)return uLoading;uLoading=(async()=>{
+ const [d,us]=await Promise.all([getJSON('usbr-routes.json','Loading U.S. Bike Routes'),fetch('us.json').then(r=>r.json())]);
+ U=d.routes.map(o=>{const r={n:String(o.n),states:o.states||[],mi:o.mi||0,sl:o.sls||[],ll:[],covMi:0};
+  for(const a of o.s||[]){let x=0,y=0;const l=[];for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];l.push([y/1e5,x/1e5])}r.ll.push(l)}
+  r.cov=new Uint8Array(r.ll.length);r.parts=runs(r,()=>true);return r});
+ for(const k in usbr)if(!U.some(r=>r.n===k))U.push({n:k,states:[],mi:0,sl:[],ll:[],parts:[],cov:null,covMi:0});
+ U.sort((a,b)=>unum(a.n)-unum(b.n)||a.n.localeCompare(b.n));uById=new Map(U.map(r=>[r.n,r]));
+ urecompute();drawUmap(us);status(canEdit()?'Last synced '+ago(sstate.lastSync)+'.':'View only. Add a GitHub token to refresh and edit.');renderUsbr()})();return uLoading}
+function urecompute(){for(const r of U){if(r.cov)r.cov.fill(0);r.covMi=0}
+ for(const ride of rides)for(const k in (ride.uhits||{})){const r=uById.get(k);if(!r||!r.cov||uskipped(k,ride.id))continue;for(const i of fromRanges(ride.uhits[k]))if(i<r.cov.length)r.cov[i]=1}
+ for(const r of U)if(r.cov){let m=0;for(let i=0;i<r.cov.length;i++)if(r.cov[i])m+=r.sl[i];r.covMi=m}}
+function ubase(r){return ucomplete(r)?{color:colors.poppy,weight:4}:{color:colors.road,weight:1.6}}
+function drawUmap(us){
+ readColors();umap=L.map('umap',{zoomSnap:.25,preferCanvas:true,minZoom:3,maxZoom:15});
+ umap.attributionControl.setPrefix(false).addAttribution('© OpenStreetMap contributors · US Census');
+ urend=L.canvas({padding:.4,tolerance:7});
+ uland=L.geoJSON(us.nation,{style:()=>({color:colors.green,weight:1.2,fillColor:colors.land,fillOpacity:1}),interactive:false,renderer:urend}).addTo(umap);
+ drawUmap.st=L.geoJSON(us.states,{style:()=>({color:colors.county,weight:1}),interactive:false,renderer:urend}).addTo(umap);
+ umap.fitBounds([[24.5,-125],[49.5,-66.5]]);
+ for(const r of U){if(!r.parts.length)continue;
+  r.base=L.polyline(r.parts,{...ubase(r),renderer:urend,smoothFactor:1.5,lineCap:'round'}).addTo(umap);
+  r.base.bindTooltip(()=>'USBR '+esc(r.n)+(ustates(r)?' · '+esc(ustates(r)):'')+' · '+(upctTxt(r)||'0%'),{sticky:true});
+  r.base.on('click',()=>uselect(r.n,false))}
+ for(const r of U)udrawCov(r)}
+function udrawCov(r){if(!umap||!r.parts.length)return;if(r.over){r.over.remove();r.over=null}r.base.setStyle(ubase(r));if(ucomplete(r)||!r.covMi)return;
+ r.over=L.polyline(runs(r,i=>r.cov[i]),{color:colors.poppy,weight:4.5,renderer:urend,lineCap:'round',interactive:false}).addTo(umap)}
+function uhighlight(r){if(uhalo){uhalo.remove();uhalo=null}if(!umap||!r||!r.parts.length)return;uhalo=L.polyline(r.parts,{color:colors.green,weight:11,opacity:.45,renderer:urend,interactive:false}).addTo(umap);uhalo.bringToBack();uland.bringToBack()}
+function urow(r){const s=ust(r.n),p=upct(r);
+ const sub=!r.mi?'Not in the OpenStreetMap data':ucomplete(r)?fmt(r.mi)+' mi · complete':r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi':fmt(r.mi)+' mi';
+ return `<button class="r" data-u="${esc(r.n)}" aria-current="${usel===r.n}">${usign(r.n)}<span class="nm"><b>USBR ${esc(r.n)}${ustates(r)?' · '+esc(ustates(r)):''}${s.tier?`<span class="chip">${esc(s.tier)}</span>`:''}</b><small>${esc(sub)}</small></span><span class="pc">${upctTxt(r)}</span><span class="bar"><i style="width:${(ucomplete(r)?100:r.covMi?Math.max(1,p*100):0).toFixed(1)}%"></i></span></button>`}
+function renderUlist(){const q=$('#uq').value.trim().toLowerCase(),so=$('#usort').value;
+ let a=U.filter(r=>{if(q&&!(/^\d/.test(q)?r.n.toLowerCase().startsWith(q):(ustates(r).toLowerCase().includes(q)||ust(r.n).notes.toLowerCase().includes(q))))return false;
+  if(ufilt==='ridden')return uridden(r);if(ufilt==='todo')return !uridden(r);if(ufilt==='done')return ucomplete(r);return true});
+ const ti=r=>{const t=TIERS.indexOf(ust(r.n).tier);return t>=0?t:9};
+ a.sort({num:(x,y)=>unum(x.n)-unum(y.n)||x.n.localeCompare(y.n),pct:(x,y)=>upct(y)-upct(x)||y.covMi-x.covMi,len:(x,y)=>y.mi-x.mi,tier:(x,y)=>ti(x)-ti(y)||unum(x.n)-unum(y.n)}[so]);
+ $('#ulist').innerHTML=a.map(urow).join('')||'<p style="padding:20px;color:var(--mute)">No routes match.</p>';$('#ucount').textContent=a.length+' of '+U.length}
+function renderUdetail(){const d=$('#udetail'),r=uById.get(usel);if(!r){d.hidden=true;return}
+ const s=ust(r.n),dis=canEdit()?'':'disabled',rr=rides.filter(x=>x.uhits&&x.uhits[r.n]),segMi=x=>fromRanges(x.uhits[r.n]).reduce((a,i)=>a+(r.sl[i]||0),0),nOff=rr.filter(x=>uskipped(r.n,x.id)).length;
+ d.hidden=false;
+ d.innerHTML=`<div class="dh">${usign(r.n)}<div><h2>USBR ${esc(r.n)}</h2><p>${esc(ustates(r)||'')}${r.mi?(ustates(r)?' · ':'')+fmt(r.mi)+' mi mapped':''}</p></div><button class="x" id="udx" aria-label="Close">×</button></div>
+ <div class="dg"><div style="grid-column:1/3"><span class="big">${r.covMi?upctTxt(r):'Not ridden yet'}</span> <small style="color:var(--mute)">${r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi ridden on Strava':''}</small></div>
+ <label style="grid-column:1/3">Tier (how good it was)<select id="u-tier" ${dis}><option value="">Not rated</option>${TIERS.map(t=>`<option ${s.tier===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <textarea id="u-notes" placeholder="Notes" aria-label="Notes" ${dis}>${esc(s.notes)}</textarea></div>
+ ${rr.length?`<div class="rr"><div class="rrh"><b>Strava rides matched here (${rr.length}${nOff?', '+nOff+' removed':''})</b>${canEdit()&&rr.length>nOff?'<button class="rm" id="u-skipall">Remove all</button>':''}</div><ul>${rr.map(x=>{const off=uskipped(r.n,x.id);return `<li class="${off?'off':''}"><span><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.date)} · ${esc(x.name)}</a><small>${fmt(segMi(x))} mi of this route</small></span>${canEdit()?`<button class="rm" data-skip="${esc(x.id)}">${off?'Restore':'Remove'}</button>`:''}</li>`}).join('')}</ul></div>`:''}
+ ${canEdit()?'':'<p style="margin:10px 0 0;font-size:13px;color:var(--mute)">View only. Add a GitHub token to edit.</p>'}`}
+function uselect(k,zoom=true){usel=k;const r=uById.get(k);uhighlight(r);renderUlist();renderUdetail();
+ if(zoom&&r&&r.base&&umap)umap.fitBounds(r.base.getBounds(),{padding:[30,30],maxZoom:12});
+ const b=document.querySelector(`#ulist .r[data-u="${CSS.escape(k)}"]`);if(b)b.scrollIntoView({block:'nearest'});$('#udetail').scrollIntoView({block:'nearest'})}
+const ucard=r=>`<button class="tc${uridden(r)?'':' dim'}" draggable="${canEdit()}" data-u="${esc(r.n)}">${usign(r.n)}<span><b>USBR ${esc(r.n)}${ustates(r)?' · '+esc(ustates(r)):''}</b><small>${r.covMi?upctTxt(r)+' ridden':r.mi?'Not ridden on Strava':'No map data'}</small></span></button>`;
 function renderUsbr(){
- if($('#v-usbr').hidden)return;
- const ks=Object.keys(usbr).sort((a,b)=>+a-+b),rid=ks.filter(k=>ust(k).done),fu=ks.filter(k=>ust(k).full);
- $('#u-sum').textContent=`${rid.length} of ${ks.length} ridden · ${fu.length} complete. Tap a route to change its status, tier or notes, or drag it between rows.`;
- $('#usbrboard').innerHTML=TIERS.map(t=>{const a=rid.filter(k=>ust(k).tier===t);return `<div class="tr"><div class="tl" style="background:${TCOL[t]}">${t}<small>${a.length}</small></div><div class="tz" data-ut="${t}">${a.map(ucard).join('')}</div></div>`}).join('')
-  +(()=>{const a=rid.filter(k=>!ust(k).tier);return `<div class="tr"><div class="tl w" style="background:var(--road)">Not ranked<small>${a.length}</small></div><div class="tz" data-ut="">${a.map(ucard).join('')}</div></div>`})();
- const todo=ks.filter(k=>!ust(k).done);
- $('#usbrtodo').innerHTML=`<div class="tr"><div class="tl w" style="background:#66768a">To ride<small>${todo.length}</small></div><div class="tz" data-ut="none">${todo.map(ucard).join('')}</div></div>`;
-}
-function uedit(k,patch){if(!canEdit()){toast('View only. Add a GitHub token to edit.');return}usbr[k]={...ust(k),...patch};renderUsbr();status('Saving…');queueUsbrSave()}
+ if($('#v-usbr').hidden||!U.length)return;
+ const rid=U.filter(uridden),tot=U.reduce((a,r)=>a+r.mi,0),got=U.reduce((a,r)=>a+r.covMi,0),pend=(sstate.rematch||[]).length;
+ $('#u-sum').textContent=`${rid.length} of ${U.length} routes ridden · ${U.filter(ucomplete).length} complete · ${fmt(got,0)} of ${fmt(tot,0)} mi.`+(pend?` ${pend} older rides are still being re-checked for these routes; press Refresh to continue.`:'');
+ $('#usbrboard').innerHTML=TIERS.map(t=>{const a=U.filter(r=>ust(r.n).tier===t).sort((x,y)=>upct(y)-upct(x));return `<div class="tr"><div class="tl" style="background:${TCOL[t]}">${t}<small>${a.length}</small></div><div class="tz" data-ut="${t}">${a.map(ucard).join('')}</div></div>`}).join('')
+  +(()=>{const a=rid.filter(r=>!ust(r.n).tier).sort((x,y)=>y.covMi-x.covMi);return `<div class="tr"><div class="tl w" style="background:var(--road)">Not ranked<small>${a.length}</small></div><div class="tz" data-ut="">${a.map(ucard).join('')}</div></div>`})();
+ const todo=U.filter(r=>!uridden(r)&&!ust(r.n).tier);
+ $('#usbrtodo').innerHTML=`<div class="tr"><div class="tl w" style="background:#66768a">To ride<small>${todo.length}</small></div><div class="tz">${todo.map(ucard).join('')}</div></div>`;
+ renderUlist();renderUdetail()}
+function uedit(k,patch){if(!canEdit()){toast('View only. Add a GitHub token to edit.');return}const m={...ust(k),...patch};if(!m.skip.length)delete m.skip;usbr[k]=m;urecompute();const r=uById.get(k);if(r)udrawCov(r);renderUsbr();status('Saving…');queueUsbrSave()}
 let dragU=null;
 for(const id of ['#usbrboard','#usbrtodo']){const b=$(id);
  b.addEventListener('dragstart',e=>{const c=e.target.closest('.tc');if(!c)return;dragU=c.dataset.u;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragU)});
  b.addEventListener('dragend',e=>{const c=e.target.closest('.tc');if(c)c.classList.remove('dragging');for(const z of document.querySelectorAll('.tz.over'))z.classList.remove('over')});
- b.addEventListener('dragover',e=>{const z=e.target.closest('.tz');if(!z||dragU==null)return;e.preventDefault();for(const o of document.querySelectorAll('.tz.over'))if(o!==z)o.classList.remove('over');z.classList.add('over')});
- b.addEventListener('drop',e=>{const z=e.target.closest('.tz');if(!z||dragU==null)return;e.preventDefault();z.classList.remove('over');const t=z.dataset.ut;
-  uedit(dragU,t==='none'?{done:false,full:false}:{done:true,tier:t});dragU=null});
+ b.addEventListener('dragover',e=>{const z=e.target.closest('.tz[data-ut]');if(!z||dragU==null)return;e.preventDefault();for(const o of document.querySelectorAll('.tz.over'))if(o!==z)o.classList.remove('over');z.classList.add('over')});
+ b.addEventListener('drop',e=>{const z=e.target.closest('.tz[data-ut]');if(!z||dragU==null)return;e.preventDefault();z.classList.remove('over');uedit(dragU,{tier:z.dataset.ut});dragU=null});
  b.addEventListener('click',e=>{const c=e.target.closest('.tc');if(c)openUPick(c)});
 }
-function openUPick(c){const k=c.dataset.u,s=ust(k),p=$('#pick'),ed=canEdit(),st3=s.full?'full':s.done?'done':'no';
- p.innerHTML=`<strong>USBR ${esc(k)}${s.states?' · '+esc(s.states):''}</strong>${ed?`<div class="row">${[['no','Not ridden'],['done','Ridden'],['full','Complete']].map(([v,l])=>`<button data-st="${v}" class="${st3===v?'on':''}" style="font-weight:600;padding:0 8px">${l}</button>`).join('')}</div><div class="row">${TIERS.map(t=>`<button data-t="${t}" class="${s.tier===t?'on':''}">${t}</button>`).join('')}<button data-t="" class="${s.tier?'':'on'}" style="font-weight:600">None</button></div><textarea id="u-notes" placeholder="Notes" aria-label="Notes" style="min-height:60px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:16px;background:var(--bg);color:var(--ink)">${esc(s.notes)}</textarea>`:'<small style="color:var(--mute)">View only. Add a GitHub token to edit.</small>'}`;
+function openUPick(c){const k=c.dataset.u,s=ust(k),p=$('#pick'),ed=canEdit();
+ p.innerHTML=`<strong>USBR ${esc(k)}</strong>${ed?`<div class="row">${TIERS.map(t=>`<button data-t="${t}" class="${s.tier===t?'on':''}">${t}</button>`).join('')}<button data-t="" class="${s.tier?'':'on'}" style="font-weight:600">None</button></div>`:'<small style="color:var(--mute)">View only. Add a GitHub token to re-rank.</small>'}<button class="wide" data-go>Show on map</button>`;
  p.hidden=false;const b=c.getBoundingClientRect();
  p.style.top=(scrollY+b.bottom+6)+'px';p.style.left=Math.max(8,Math.min(scrollX+b.left,scrollX+document.documentElement.clientWidth-246))+'px';
- p.onclick=e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.st){const v=t.dataset.st;uedit(k,v==='no'?{done:false,full:false}:v==='done'?{done:true,full:false}:{done:true,full:true})}
-  else if('t' in t.dataset)uedit(k,{tier:t.dataset.t,...(t.dataset.t?{done:true}:{})});
-  p.hidden=true};
- const ta=p.querySelector('#u-notes');if(ta)ta.oninput=()=>{usbr[k]={...ust(k),notes:ta.value};queueUsbrSave()};
- const off=e=>{if(!p.contains(e.target)&&!e.target.closest('.tc')){p.hidden=true;removeEventListener('pointerdown',off);renderUsbr()}};setTimeout(()=>addEventListener('pointerdown',off),0)}
-function route(){const h=location.hash,t=h==='#tiers',u=h==='#usbr';$('#v-map').hidden=t||u;$('#v-tiers').hidden=!t;$('#v-usbr').hidden=!u;$('#t-map').setAttribute('aria-current',t||u?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#t-usbr').setAttribute('aria-current',u?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(u)renderUsbr();else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
+ p.onclick=e=>{const t=e.target.closest('button');if(!t)return;p.hidden=true;if('go' in t.dataset){uselect(k);$('#umap').scrollIntoView({block:'center'});return}uedit(k,{tier:t.dataset.t})};
+ const off=e=>{if(!p.contains(e.target)&&!e.target.closest('.tc')){p.hidden=true;removeEventListener('pointerdown',off)}};setTimeout(()=>addEventListener('pointerdown',off),0)}
+$('#ulist').onclick=e=>{const b=e.target.closest('.r');if(b)uselect(b.dataset.u)};
+$('#uq').oninput=renderUlist;$('#usort').onchange=renderUlist;
+$('#ufilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;ufilt=b.dataset.f;for(const x of $('#ufilt').children)x.setAttribute('aria-pressed',x===b);renderUlist()};
+$('#udetail').addEventListener('click',e=>{if(e.target.id==='udx'){usel=null;uhighlight(null);renderUlist();renderUdetail();return}
+ const b=e.target.closest('[data-skip],#u-skipall');if(!b||!usel||!canEdit())return;const cur=new Set(ust(usel).skip);
+ if(b.id==='u-skipall')for(const x of rides)if(x.uhits&&x.uhits[usel])cur.add(String(x.id));else{const id=String(b.dataset.skip);cur.has(id)?cur.delete(id):cur.add(id)}
+ uedit(usel,{skip:[...cur]});uhighlight(uById.get(usel))});
+$('#udetail').addEventListener('change',e=>{if(e.target.id==='u-tier'&&usel)uedit(usel,{tier:e.target.value})});
+$('#udetail').addEventListener('input',e=>{if(e.target.id!=='u-notes'||!usel)return;usbr[usel]={...ust(usel),notes:e.target.value};queueUsbrSave()});
+function route(){const h=location.hash,t=h==='#tiers',u=h==='#usbr';$('#v-map').hidden=t||u;$('#v-tiers').hidden=!t;$('#v-usbr').hidden=!u;$('#t-map').setAttribute('aria-current',t||u?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#t-usbr').setAttribute('aria-current',u?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(u){loadUsbr().then(()=>{umap.invalidateSize();renderUsbr()}).catch(e=>{$('#u-sum').textContent='Couldn’t load US Bike Routes: '+e.message})}else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
 addEventListener('hashchange',route);
 
 /* ---------- boot ---------- */

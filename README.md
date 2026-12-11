@@ -1,10 +1,10 @@
 # California state routes, ridden
 
-A map and tracker of every California state route I've biked. A **Refresh from Strava** button pulls new bike rides, matches each GPS track to the Caltrans highway network, and colours in the 0.1-mile stretches I've covered.
+A map and tracker of every California state route and U.S. Bicycle Route I've biked. A **Refresh from Strava** button pulls new bike rides, matches each GPS track to the Caltrans highway network and the U.S. Bicycle Route System, and colours in the 0.1-mile stretches I've covered.
 
 - Site: GitHub Pages (static: `index.html`, `routes.json`, `ca.json`, `data/`)
 - Sync: `.github/workflows/sync.yml` runs `scripts/sync.mjs` and then redeploys the site
-- Only outdoor bike rides are synced (Ride, Gravel, MTB, E-bike, E-MTB, Velomobile, Handcycle). Virtual, trainer and manual activities are skipped, and so are rides that start and end outside California.
+- Only outdoor bike rides are synced (Ride, Gravel, MTB, E-bike, E-MTB, Velomobile, Handcycle). Virtual, trainer and manual activities are skipped, and so are rides that start and end outside the US.
 
 ## One-time setup
 
@@ -55,8 +55,10 @@ Open the site, click **GitHub token**, paste the same token, and press **Save**.
 - Each run lists your activities since the last sync, queues the California bike rides, and downloads each one's GPS track.
 - Strava limits how fast data can be read (roughly 100 requests per 15 minutes and 1,000 per day). The first sync of a long history waits between batches and can run for a few hours. It stops for the day at the daily limit. Press Refresh again later and it picks up where it left off; the page shows how many rides are still queued.
 - A stretch counts as ridden when the track follows at least half of a 0.1-mile segment within 40 m, so crossing a highway doesn't count.
-- Results land in `data/rides.json`. Tiers, priorities and notes are in `data/meta.json`. Whether a route is ridden, and how much, comes only from Strava; a route counts as complete at 98%. You can edit them from the page with a token, or by editing the file directly.
+- Results land in `data/rides.json` (`hits` for state routes, `uhits` for US Bike Routes). Tiers, priorities and notes are in `data/meta.json` (state routes) and `data/usbr.json` (US Bike Routes). Rides removed from a route are listed there under `skip`. Whether a route is ridden, and how much, comes only from Strava; a route counts as complete at 98%. You can edit them from the page with a token, or by editing the file directly.
 
 ## Data
 - `routes.json`: Caltrans State Highway Network (odometer layer, current alignment), for the 223 routes I track, cut into 0.1-mile segments. 216 are on the current network. 19, 42, 195, 209, 224, 225 and 480 are not.
+- `usbr-routes.json`: U.S. Bicycle Routes from an OpenStreetMap export (approved USBRS relations: `network=ncn`, `cycle_network=US:US`), merged per route with direction pairs de-duplicated, cut into 0.2-mile segments. © OpenStreetMap contributors, ODbL.
+- `us.json`: US outline and state lines from US Census via `us-atlas`.
 - `ca.json`: California outline and county lines from US Census via `us-atlas`.
