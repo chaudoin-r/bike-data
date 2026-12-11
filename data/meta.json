@@ -1,0 +1,1565 @@
+{
+ "routes": {
+  "1": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "2": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "3": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Top Priority",
+   "notes": ""
+  },
+  "4": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Top Priority",
+   "notes": ""
+  },
+  "7": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "9": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "11": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "12": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "13": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "14": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "15": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "16": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "17": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "18": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "19": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "20": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "22": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "23": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "24": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "25": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "26": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "27": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": "Revist after riding the good part"
+  },
+  "28": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "29": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "32": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "33": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "34": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "35": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "36": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "37": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "38": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "39": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "41": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "42": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "43": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "44": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "45": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "46": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": "revisit at some point "
+  },
+  "47": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "49": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "51": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "No Interest",
+   "notes": ""
+  },
+  "52": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "53": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "54": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "55": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "56": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "57": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "No Interest",
+   "notes": ""
+  },
+  "58": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "59": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "60": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "61": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "62": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "63": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "65": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "66": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "67": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "68": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "70": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "71": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "No Interest",
+   "notes": ""
+  },
+  "72": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "73": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "74": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "75": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "76": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "77": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "78": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "79": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "82": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "83": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "84": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "85": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "86": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "87": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "88": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Top Priority",
+   "notes": ""
+  },
+  "89": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "90": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "91": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "92": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "94": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "96": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "98": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "99": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "103": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "104": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "107": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "108": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "109": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "110": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "111": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "112": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "113": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "114": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "115": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "116": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "118": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "119": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "120": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Top Priority",
+   "notes": ""
+  },
+  "121": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "123": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "124": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "125": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "126": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "127": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "128": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "129": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "130": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "131": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "132": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "133": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "134": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "135": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "136": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "137": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "138": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "139": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "140": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "142": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "144": {
+   "done": true,
+   "full": true,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "145": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "146": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "147": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "149": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "150": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "151": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "152": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "153": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "154": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "155": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "156": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "158": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "160": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "161": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "162": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "163": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "164": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "165": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "166": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "167": {
+   "done": true,
+   "full": true,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "168": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "169": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "170": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "No Interest",
+   "notes": ""
+  },
+  "172": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "173": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "174": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "175": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "177": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "178": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "180": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "182": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "183": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "184": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "185": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "186": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "187": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "188": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "189": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "190": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Top Priority",
+   "notes": ""
+  },
+  "191": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "192": {
+   "done": true,
+   "full": true,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "193": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "195": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "197": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "198": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "200": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "201": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "202": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "203": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "204": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "207": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "209": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "210": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "No Interest",
+   "notes": "jess says im not allowed"
+  },
+  "211": {
+   "done": true,
+   "full": false,
+   "tier": "D",
+   "prio": "",
+   "notes": ""
+  },
+  "213": {
+   "done": true,
+   "full": false,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "216": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "217": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "218": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "219": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "220": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "221": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "222": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "223": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "224": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": "doesnt exist anymore"
+  },
+  "225": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": "doesnt exist anymore"
+  },
+  "227": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": "Barely rode"
+  },
+  "229": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "232": {
+   "done": true,
+   "full": true,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "233": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "236": {
+   "done": true,
+   "full": true,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "237": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "238": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "241": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "242": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "243": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "244": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "245": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "246": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "247": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "253": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "254": {
+   "done": true,
+   "full": false,
+   "tier": "S",
+   "prio": "",
+   "notes": ""
+  },
+  "255": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "259": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "260": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "261": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "262": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  },
+  "263": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "265": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "266": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "267": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "269": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "270": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "271": {
+   "done": true,
+   "full": false,
+   "tier": "A",
+   "prio": "",
+   "notes": ""
+  },
+  "273": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "275": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "281": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "282": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "283": {
+   "done": true,
+   "full": true,
+   "tier": "B",
+   "prio": "",
+   "notes": ""
+  },
+  "284": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "299": {
+   "done": true,
+   "full": false,
+   "tier": "C",
+   "prio": "",
+   "notes": ""
+  },
+  "330": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": ""
+  },
+  "371": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "480": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "High Priority",
+   "notes": "doesnt exist anymore"
+  },
+  "710": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Low Priority",
+   "notes": ""
+  },
+  "905": {
+   "done": false,
+   "full": false,
+   "tier": "",
+   "prio": "Mid Priority",
+   "notes": ""
+  }
+ }
+}
