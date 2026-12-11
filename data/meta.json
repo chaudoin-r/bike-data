@@ -118,7 +118,10 @@
   "29": {
    "tier": "",
    "prio": "Low Priority",
-   "notes": ""
+   "notes": "",
+   "skip": [
+    "16593981043"
+   ]
   },
   "32": {
    "tier": "",
