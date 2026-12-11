@@ -80,7 +80,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .row2 small{color:var(--mute);font-size:13px;white-space:nowrap}
-#list{overflow-y:auto;flex:1}
+#list,#ulist{overflow-y:auto;flex:1;overscroll-behavior:contain}
 .r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;width:100%;text-align:start;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer}
 .r:hover{background:color-mix(in srgb,var(--green) 6%,transparent)}
 .r[aria-current=true]{background:color-mix(in srgb,var(--poppy) 12%,transparent)}
