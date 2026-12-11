@@ -970,9 +970,10 @@
    "notes": ""
   },
   "233": {
-   "tier": "",
+   "tier": "C",
    "prio": "Low Priority",
-   "notes": ""
+   "notes": "",
+   "skip": []
   },
   "236": {
    "tier": "S",
