@@ -179,9 +179,10 @@
    "notes": ""
   },
   "43": {
-   "tier": "",
+   "tier": "C",
    "prio": "Low Priority",
-   "notes": ""
+   "notes": "",
+   "skip": []
   },
   "44": {
    "tier": "",
@@ -515,9 +516,10 @@
    "notes": ""
   },
   "119": {
-   "tier": "",
+   "tier": "C",
    "prio": "Low Priority",
-   "notes": ""
+   "notes": "",
+   "skip": []
   },
   "120": {
    "tier": "",
