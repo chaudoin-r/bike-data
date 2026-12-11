@@ -380,7 +380,10 @@
   "87": {
    "tier": "",
    "prio": "Mid Priority",
-   "notes": ""
+   "notes": "",
+   "skip": [
+    "12395337156"
+   ]
   },
   "88": {
    "tier": "",
