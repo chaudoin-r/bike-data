@@ -249,7 +249,7 @@ const repo=()=>lsGet(LS.repo)||guessRepo();
 const tok=()=>lsGet(LS.tok);
 const canEdit=()=>!!(tok()&&repo());
 async function gh(path,opt={}){
- const r=await fetch('https://api.github.com/repos/'+repo()+path,{...opt,headers:{Authorization:'Bearer '+tok(),Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ const r=await fetch('https://api.github.com/repos/'+repo()+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+tok(),Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
  if(!r.ok){const t=await r.text();const e=new Error(r.status===401?'GitHub token was rejected':r.status===404?'Repository not found, or the token can’t see it':'GitHub '+r.status+': '+t.slice(0,140));e.status=r.status;throw e}
  return r.status===204?null:opt.raw?r.text():r.json()}
 async function loadData(path){
@@ -262,7 +262,8 @@ const queueMetaSave=()=>queueSave('data/meta.json',()=>({routes:meta}),'Update s
 const queueUsbrSave=()=>queueSave('data/usbr.json',()=>({routes:usbr}),'Update US bike routes');
 async function saveFile(path,obj,msg){
  for(let tries=0;tries<2;tries++){try{
-  const cur=await gh('/contents/'+path);
+  const cur=await gh('/contents/'+path+'?meta='+Date.now());
+  if(!cur||!cur.sha)throw new Error('GitHub didn’t return the file’s version. Reload the page and try again');
   await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64(JSON.stringify(obj,null,1)+'\n'),sha:cur.sha})});
   status('Saved to GitHub. The public site updates in a minute or two.');return}catch(e){if(e.status!==409||tries)return toast('Couldn’t save: '+e.message)}}}
 
