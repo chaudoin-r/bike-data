@@ -228,7 +228,10 @@
   "56": {
    "tier": "",
    "prio": "Mid Priority",
-   "notes": ""
+   "notes": "",
+   "skip": [
+    "12285423033"
+   ]
   },
   "57": {
    "tier": "",
