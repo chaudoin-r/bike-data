@@ -853,8 +853,7 @@
   "200": {
    "tier": "C",
    "prio": "Low Priority",
-   "notes": "",
-   "skip": []
+   "notes": ""
   },
   "201": {
    "tier": "",
