@@ -605,9 +605,10 @@
    "notes": ""
   },
   "138": {
-   "tier": "",
+   "tier": "B",
    "prio": "High Priority",
-   "notes": ""
+   "notes": "",
+   "skip": []
   },
   "139": {
    "tier": "",
