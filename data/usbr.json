@@ -1,0 +1,228 @@
+{
+ "routes": {
+  "1": {
+   "states": "ME, NH, MA, MD, DC, VA, NC, GA, FL",
+   "done": true,
+   "full": false,
+   "tier": "F",
+   "notes": ""
+  },
+  "7": {
+   "states": "VT, MA, CT",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "8": {
+   "states": "AL",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "10": {
+   "states": "WA, ID, MI",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "11": {
+   "states": "MD, WV, PA, NY",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "15": {
+   "states": "GA, FL",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "20": {
+   "states": "MI, MN, WA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "21": {
+   "states": "KY, GA, OH, TN",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "23": {
+   "states": "KY, TN",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "25": {
+   "states": "OH",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "30": {
+   "states": "PA, WI, ND, OH",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "35": {
+   "states": "MI, IN",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "36": {
+   "states": "IN, IL, PA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "37": {
+   "states": "IL",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "40": {
+   "states": "WA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "41": {
+   "states": "MN",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "44": {
+   "states": "OH",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "45": {
+   "states": "MN",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "50": {
+   "states": "DC, MD, PA, WV, OH, IN, NV, CA",
+   "done": true,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "51": {
+   "states": "AR",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "66": {
+   "states": "MO, KS, OK, CA",
+   "done": true,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "70": {
+   "states": "UT",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "76": {
+   "states": "VA, KY, IL, MO, KS",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "77": {
+   "states": "UT",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "79": {
+   "states": "UT",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "80": {
+   "states": "AR",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "81": {
+   "states": "WA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "85": {
+   "states": "",
+   "done": true,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "87": {
+   "states": "AL, WA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "90": {
+   "states": "FL, AZ",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "95": {
+   "states": "AL, WA, CA",
+   "done": true,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  },
+  "97": {
+   "states": "AL, WA",
+   "done": false,
+   "full": false,
+   "tier": "",
+   "notes": ""
+  }
+ }
+}

@@ -25,7 +25,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="shield" viewBox="0 0 40 44"><path d="M20 1.5c5 4 12 4 18 1 2.5 13-1 27-18 40C3 29.5-.5 15.5 2 2.5c6 3 13 3 18-1z" fill="#fff"/><path d="M20 4c4.6 3.3 10.6 3.6 15.8 1.4 1.6 11.4-1.8 23.2-15.8 34.6C6 28.6 2.6 16.8 4.2 5.4 9.4 7.6 15.4 7.3 20 4z" fill="#11663b"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="usbrs" viewBox="0 0 40 44"><rect x="1.5" y="1.5" width="37" height="41" rx="4" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><g fill="none" stroke="#1a1a1a" stroke-width="1.6"><circle cx="13" cy="13" r="4.2"/><circle cx="27" cy="13" r="4.2"/><path d="M13 13l4-6h7l3 6M17 7l3 6h-7M24 7l-1-2"/></g><path d="M4 21h32" stroke="#1a1a1a" stroke-width="1.2"/></symbol><symbol id="shield" viewBox="0 0 40 44"><path d="M20 1.5c5 4 12 4 18 1 2.5 13-1 27-18 40C3 29.5-.5 15.5 2 2.5c6 3 13 3 18-1z" fill="#fff"/><path d="M20 4c4.6 3.3 10.6 3.6 15.8 1.4 1.6 11.4-1.8 23.2-15.8 34.6C6 28.6 2.6 16.8 4.2 5.4 9.4 7.6 15.4 7.3 20 4z" fill="#11663b"/></symbol></defs></svg>
 
 <style>
 .sign{background:var(--green);color:#fff;border-bottom:6px solid #fff;box-shadow:0 6px 0 var(--green)}
@@ -120,7 +120,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:22px;border:2px solid var(--green);color:var(--green);font-weight:800;text-decoration:none}
 .tabs a[aria-current=page]{background:var(--green);color:#fff}
 </style>
-<nav class="tabs band" aria-label="Views"><a href="#map" id="t-map" aria-current="page">Map</a><a href="#tiers" id="t-tiers">Tier list</a></nav>
+<nav class="tabs band" aria-label="Views"><a href="#map" id="t-map" aria-current="page">Map</a><a href="#tiers" id="t-tiers">Tier list</a><a href="#usbr" id="t-usbr">US Bike Routes</a></nav>
 <div id="v-map">
 <main class="main band" style="padding-bottom:0">
  <div class="mapwrap">
@@ -139,6 +139,12 @@ button,select,input,textarea{font:inherit;color:inherit}
 </main>
 
 <style>
+#detail .rr{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.rrh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+#detail ul{list-style:none;margin:6px 0 0;padding:0;max-height:180px;overflow-y:auto}
+#detail li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+#detail li span{display:flex;flex-direction:column}#detail li small{color:var(--mute)}
+#detail li.off a{text-decoration:line-through;color:var(--mute)}
 #detail{padding:14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--poppy) 7%,var(--card))}
 .dh{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:12px;align-items:center}
 .dh .sh{width:48px;height:53px}
@@ -173,9 +179,9 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 </section>
 </div>
 <style>
-#v-tiers{max-width:1400px;margin:auto}
-#v-tiers h2{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0 0 4px}
-#v-tiers>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+#v-tiers,#v-usbr{max-width:1400px;margin:auto}
+#v-tiers h2,#v-usbr h2{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0 0 4px}
+#v-tiers>p,#v-usbr>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
 .tb{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin-bottom:28px}
 .tr{display:grid;grid-template-columns:96px minmax(0,1fr);border-bottom:1px solid var(--line);min-height:84px}
 .tr:last-child{border-bottom:0}
@@ -187,6 +193,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 .tz:empty::after{content:"Drag routes here";color:var(--mute);font-size:14px;align-self:center;padding-left:6px}
 .tc{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;max-width:260px;text-align:start}
 .tc:hover{border-color:var(--green)}
+.tc .us text{fill:#1a1a1a!important;font:800 14px Overpass,sans-serif;text-anchor:middle}
 .tc .sh{width:34px;height:37px;grid-row:auto;flex:none}
 .tc span{display:flex;flex-direction:column;line-height:1.2;font-size:14px;font-weight:600;overflow:hidden}
 .tc span small{color:var(--mute);font-weight:400;font-size:12px}
@@ -199,7 +206,7 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
 #pick button.on{background:var(--green);color:#fff;border-color:var(--green)}
 #pick .wide{width:100%;font-weight:600}
 #pick[hidden]{display:none}
-@media(max-width:600px){.tr{grid-template-columns:64px minmax(0,1fr)}.tl{font-size:30px}.tl.w{font-size:13px}.tc{max-width:100%}}
+@media(max-width:600px){.tabs a{padding:0 14px;font-size:15px}.tr{grid-template-columns:64px minmax(0,1fr)}.tl{font-size:30px}.tl.w{font-size:13px}.tc{max-width:100%}}
 </style>
 <section id="v-tiers" class="band" hidden>
  <h2>Tier list</h2>
@@ -208,6 +215,14 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
  <h2>Still to ride</h2>
  <p>Routes with no Strava miles yet, by how much you want to ride them.</p>
  <div class="tb" id="prioboard"></div>
+</section>
+<section id="v-usbr" class="band" hidden>
+ <h2>US Bike Routes</h2>
+ <p id="u-sum">Routes of the U.S. Bicycle Route System. Tap a route to mark it ridden or complete, rank it, or add notes; drag it between rows to re-rank.</p>
+ <div class="tb" id="usbrboard"></div>
+ <h2>Not ridden yet</h2>
+ <p>Drag a route up into a tier once you've ridden some of it.</p>
+ <div class="tb" id="usbrtodo"></div>
 </section>
 <div id="pick" hidden></div>
 <footer class="band" style="padding-top:0">Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. Only outdoor bike rides in California are synced.</footer>
@@ -220,7 +235,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TIERS=['S','A','B','C','D','F'],PRIOS=['Top Priority','High Priority','Mid Priority','Low Priority','No Interest'];
 const LS={tok:'casr-gh-token',repo:'casr-gh-repo'};
-let R=[],byN=new Map(),meta={},rides=[],sstate={},sel=null,filt='all',map=null,rend=null,colors={},showAll=false;
+let usbr={},R=[],byN=new Map(),meta={},rides=[],sstate={},sel=null,filt='all',map=null,rend=null,colors={},showAll=false;
 const lsGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const lsSet=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}};
 const status=t=>{$('#status').textContent=t};
@@ -241,23 +256,26 @@ async function loadData(path){
  if(canEdit()){try{return JSON.parse(await gh('/contents/'+path,{raw:true}))}catch(e){toast(e.message+'. Showing the published copy.')}}
  const r=await fetch(path+'?t='+Date.now());if(!r.ok)throw new Error(path+' '+r.status);return r.json()}
 const b64=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
-let saveT=null,saving=Promise.resolve();
-function queueMetaSave(){if(!canEdit())return;clearTimeout(saveT);saveT=setTimeout(()=>{saving=saving.then(saveMeta)},1500)}
-async function saveMeta(){
+const saveT={};let saving=Promise.resolve();
+function queueSave(path,get,msg){if(!canEdit())return;clearTimeout(saveT[path]);saveT[path]=setTimeout(()=>{saving=saving.then(()=>saveFile(path,get(),msg))},1500)}
+const queueMetaSave=()=>queueSave('data/meta.json',()=>({routes:meta}),'Update state route notes');
+const queueUsbrSave=()=>queueSave('data/usbr.json',()=>({routes:usbr}),'Update US bike routes');
+async function saveFile(path,obj,msg){
  for(let tries=0;tries<2;tries++){try{
-  const cur=await gh('/contents/data/meta.json');
-  await gh('/contents/data/meta.json',{method:'PUT',body:JSON.stringify({message:'Update route notes',content:b64(JSON.stringify({routes:meta},null,1)+'\n'),sha:cur.sha})});
+  const cur=await gh('/contents/'+path);
+  await gh('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content:b64(JSON.stringify(obj,null,1)+'\n'),sha:cur.sha})});
   status('Saved to GitHub. The public site updates in a minute or two.');return}catch(e){if(e.status!==409||tries)return toast('Couldn’t save: '+e.message)}}}
 
 /* ---------- state ---------- */
-const st=r=>{const m=meta[r.n]||{};return{tier:m.tier||'',prio:m.prio||'',notes:m.notes||''}};
+const st=r=>{const m=meta[r.n]||{};return{tier:m.tier||'',prio:m.prio||'',notes:m.notes||'',skip:Array.isArray(m.skip)?m.skip:[]}};
+const skipped=(n,id)=>{const m=meta[n];return !!(m&&Array.isArray(m.skip)&&m.skip.includes(String(id)))};
 const DONE=.98;const complete=r=>r.mi>0&&r.covMi/r.mi>=DONE;
 const pct=r=>complete(r)?1:r.mi?Math.min(1,r.covMi/r.mi):0;
 const ridden=r=>r.covMi>0;
 const fromRanges=s=>{const o=[];for(const p of String(s||'').split(',')){if(!p)continue;const [a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)o.push(i)}return o};
 function recompute(){
  for(const r of R){if(r.cov)r.cov.fill(0);r.covMi=0}
- for(const ride of rides)for(const k in (ride.hits||{})){const r=byN.get(+k);if(!r||!r.cov)continue;for(const i of fromRanges(ride.hits[k]))if(i<r.cov.length)r.cov[i]=1}
+ for(const ride of rides)for(const k in (ride.hits||{})){const r=byN.get(+k);if(!r||!r.cov||skipped(k,ride.id))continue;for(const i of fromRanges(ride.hits[k]))if(i<r.cov.length)r.cov[i]=1}
  for(const r of R)if(r.cov){let m=0;for(let i=0;i<r.cov.length;i++)if(r.cov[i])m+=r.sl[i];r.covMi=m}
 }
 
@@ -340,14 +358,14 @@ function renderList(){
 }
 function renderDetail(){
  const d=$('#detail');const r=byN.get(sel);if(!r){d.hidden=true;return}
- const s=st(r),dis=canEdit()?'':'disabled',rr=rides.filter(x=>x.hits&&x.hits[r.n]).slice(0,5);
+ const s=st(r),dis=canEdit()?'':'disabled',rr=rides.filter(x=>x.hits&&x.hits[r.n]),segMi=x=>fromRanges(x.hits[r.n]).reduce((a,i)=>a+(r.sl[i]||0),0),nOff=rr.filter(x=>skipped(r.n,x.id)).length;
  d.hidden=false;
  d.innerHTML=`<div class="dh">${shield(r.n)}<div><h2>SR ${r.n} · ${esc(r.loc)}</h2><p>${r.mi?fmt(r.mi)+' mi on the Caltrans network':'Not on the current Caltrans network'}</p></div><button class="x" id="dx" aria-label="Close">×</button></div>
  <div class="dg"><div style="grid-column:1/3"><span class="big">${r.covMi?Math.round(pct(r)*100)+'%':'Not ridden yet'}</span> <small style="color:var(--mute)">${r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi ridden on Strava':''}</small></div>
  <label>Tier (how good it was)<select id="d-tier" ${dis}><option value="">Not rated</option>${TIERS.map(t=>`<option ${s.tier===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>Priority to ride<select id="d-prio" ${dis}><option value="">None</option>${PRIOS.map(t=>`<option ${s.prio===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <textarea id="d-notes" placeholder="Notes" aria-label="Notes" ${dis}>${esc(s.notes)}</textarea></div>
- ${rr.length?`<p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Recent rides here: ${rr.map(x=>`<a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.date)}</a>`).join(' · ')}</p>`:''}
+ ${rr.length?`<div class="rr"><div class="rrh"><b>Strava rides matched here (${rr.length}${nOff?', '+nOff+' removed':''})</b>${canEdit()&&rr.length>nOff?'<button class="rm" id="d-skipall">Remove all</button>':''}</div><ul>${rr.map(x=>{const off=skipped(r.n,x.id);return `<li class="${off?'off':''}"><span><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.date)} · ${esc(x.name)}</a><small>${fmt(segMi(x))} mi of this route</small></span>${canEdit()?`<button class="rm" data-skip="${esc(x.id)}">${off?'Restore':'Remove'}</button>`:''}</li>`}).join('')}</ul></div>`:''}
  ${canEdit()?'':'<p style="margin:10px 0 0;font-size:13px;color:var(--mute)">View only. Add a GitHub token to edit.</p>'}`;
 }
 function renderRides(){
@@ -356,7 +374,7 @@ function renderRides(){
  const shown=showAll?a:a.slice(0,50);
  $('#rides').innerHTML=(sstate.note?`<p style="color:var(--poppy);font-weight:600;margin:0 0 10px">${esc(sstate.note)}</p>`:'')+`<table class="stack"><thead><tr><th>Date</th><th>Ride</th><th>Routes touched</th><th style="text-align:end">Distance</th><th style="text-align:end">New road</th></tr></thead><tbody>${shown.map(x=>`<tr><td style="white-space:nowrap">${esc(x.date)}</td><td><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${x.routes.map(n=>'SR '+esc(n)).join(', ')}</td><td class="n">${fmt(x.mi)} mi</td><td class="n">${fmt(x.newMi)} mi</td></tr>`).join('')}</tbody></table>`+(a.length>50?`<p><button class="rm" id="more">${showAll?'Show fewer':'Show all '+a.length+' rides'}</button></p>`:'');
 }
-const renderAll=()=>{renderStats();renderList();renderDetail();renderRides();renderTiers()};
+const renderAll=()=>{renderStats();renderList();renderDetail();renderRides();renderTiers();renderUsbr()};
 function select(n,zoom=true){sel=n;const r=byN.get(n);highlight(r);renderList();renderDetail();
  if(zoom&&r&&r.base&&map)map.fitBounds(r.base.getBounds(),{padding:[30,30],maxZoom:12});
  const b=document.querySelector(`.r[data-n="${n}"]`);if(b)b.scrollIntoView({block:'nearest'});$('#detail').scrollIntoView({block:'nearest'})}
@@ -386,8 +404,9 @@ async function poll(t0){
   break}}catch(e){toast(e.message)}
  polling=false;btn.disabled=false}
 async function reloadData(){
- const [m,rd,s]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json')]);
- meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||''}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
+ const [m,rd,s,u]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json'),loadData('data/usbr.json').catch(()=>({routes:{}}))]);
+ usbr=u.routes||{};
+ meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||'',...(Array.isArray(v.skip)&&v.skip.length?{skip:v.skip.map(String)}:{})}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
 
 /* ---------- setup panel ---------- */
 function openSetup(){const p=$('#setup');p.hidden=false;$('#gear').setAttribute('aria-expanded','true');$('#s-repo').value=repo();$('#s-tok').value='';$('#s-tok').placeholder=tok()?'Saved (enter a new one to replace)':'github_pat_…';$('#s-repo').focus()}
@@ -404,7 +423,11 @@ $('#list').onclick=e=>{const b=e.target.closest('.r');if(b)select(+b.dataset.n)}
 $('#q').oninput=renderList;$('#sort').onchange=renderList;
 $('#filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;for(const x of $('#filt').children)x.setAttribute('aria-pressed',x===b);renderList()};
 $('#rides').onclick=e=>{if(e.target.id==='more'){showAll=!showAll;renderRides()}};
-$('#detail').addEventListener('click',e=>{if(e.target.id==='dx'){sel=null;highlight(null);renderList();renderDetail()}});
+$('#detail').addEventListener('click',e=>{if(e.target.id==='dx'){sel=null;highlight(null);renderList();renderDetail();return}
+ const b=e.target.closest('[data-skip],#d-skipall');if(!b||!sel||!canEdit())return;const r=byN.get(sel),cur=new Set(st(r).skip);
+ if(b.id==='d-skipall')for(const x of rides)if(x.hits&&x.hits[sel])cur.add(String(x.id));
+ else{const id=String(b.dataset.skip);cur.has(id)?cur.delete(id):cur.add(id)}
+ const m={...st(r),skip:[...cur]};if(!m.skip.length)delete m.skip;meta[sel]=m;recompute();drawCov(r);highlight(r);renderAll();status('Saving…');queueMetaSave()});
 $('#detail').addEventListener('change',e=>{if(!sel)return;const id=e.target.id;
  if(id==='d-tier')edit(sel,{tier:e.target.value});
  if(id==='d-prio')edit(sel,{prio:e.target.value})});
@@ -439,7 +462,41 @@ function openPick(c){const n=+c.dataset.n,r=byN.get(n),s=st(r),p=$('#pick'),ed=c
  p.onclick=e=>{const t=e.target.closest('button');if(!t)return;if('go' in t.dataset){p.hidden=true;location.hash='map';setTimeout(()=>{map&&map.invalidateSize();select(n)},60);return}edit(n,{tier:t.dataset.t});p.hidden=true};
  const off=e=>{if(!p.contains(e.target)&&!e.target.closest('.tc')){p.hidden=true;removeEventListener('pointerdown',off)}};setTimeout(()=>addEventListener('pointerdown',off),0)}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#pick').hidden=true});
-function route(){const t=location.hash==='#tiers';$('#v-map').hidden=t;$('#v-tiers').hidden=!t;$('#t-map').setAttribute('aria-current',t?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
+
+/* ---------- US Bike Routes ---------- */
+const ust=k=>({states:'',done:false,full:false,tier:'',notes:'',...(usbr[k]||{})});
+const usign=k=>`<svg class="sh us" viewBox="0 0 40 44" aria-hidden="true"><use href="#usbrs"/><text x="20" y="37" style="font-size:${String(k).length>2?12:15}px">${esc(k)}</text></svg>`;
+const ucard=k=>{const s=ust(k);return `<button class="tc" draggable="${canEdit()}" data-u="${esc(k)}">${usign(k)}<span><b>USBR ${esc(k)}${s.states?' · '+esc(s.states):''}</b><small>${s.full?'Complete':s.done?'Ridden':'Not ridden'}${s.notes?' · '+esc(s.notes):''}</small></span></button>`};
+function renderUsbr(){
+ if($('#v-usbr').hidden)return;
+ const ks=Object.keys(usbr).sort((a,b)=>+a-+b),rid=ks.filter(k=>ust(k).done),fu=ks.filter(k=>ust(k).full);
+ $('#u-sum').textContent=`${rid.length} of ${ks.length} ridden · ${fu.length} complete. Tap a route to change its status, tier or notes, or drag it between rows.`;
+ $('#usbrboard').innerHTML=TIERS.map(t=>{const a=rid.filter(k=>ust(k).tier===t);return `<div class="tr"><div class="tl" style="background:${TCOL[t]}">${t}<small>${a.length}</small></div><div class="tz" data-ut="${t}">${a.map(ucard).join('')}</div></div>`}).join('')
+  +(()=>{const a=rid.filter(k=>!ust(k).tier);return `<div class="tr"><div class="tl w" style="background:var(--road)">Not ranked<small>${a.length}</small></div><div class="tz" data-ut="">${a.map(ucard).join('')}</div></div>`})();
+ const todo=ks.filter(k=>!ust(k).done);
+ $('#usbrtodo').innerHTML=`<div class="tr"><div class="tl w" style="background:#66768a">To ride<small>${todo.length}</small></div><div class="tz" data-ut="none">${todo.map(ucard).join('')}</div></div>`;
+}
+function uedit(k,patch){if(!canEdit()){toast('View only. Add a GitHub token to edit.');return}usbr[k]={...ust(k),...patch};renderUsbr();status('Saving…');queueUsbrSave()}
+let dragU=null;
+for(const id of ['#usbrboard','#usbrtodo']){const b=$(id);
+ b.addEventListener('dragstart',e=>{const c=e.target.closest('.tc');if(!c)return;dragU=c.dataset.u;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragU)});
+ b.addEventListener('dragend',e=>{const c=e.target.closest('.tc');if(c)c.classList.remove('dragging');for(const z of document.querySelectorAll('.tz.over'))z.classList.remove('over')});
+ b.addEventListener('dragover',e=>{const z=e.target.closest('.tz');if(!z||dragU==null)return;e.preventDefault();for(const o of document.querySelectorAll('.tz.over'))if(o!==z)o.classList.remove('over');z.classList.add('over')});
+ b.addEventListener('drop',e=>{const z=e.target.closest('.tz');if(!z||dragU==null)return;e.preventDefault();z.classList.remove('over');const t=z.dataset.ut;
+  uedit(dragU,t==='none'?{done:false,full:false}:{done:true,tier:t});dragU=null});
+ b.addEventListener('click',e=>{const c=e.target.closest('.tc');if(c)openUPick(c)});
+}
+function openUPick(c){const k=c.dataset.u,s=ust(k),p=$('#pick'),ed=canEdit(),st3=s.full?'full':s.done?'done':'no';
+ p.innerHTML=`<strong>USBR ${esc(k)}${s.states?' · '+esc(s.states):''}</strong>${ed?`<div class="row">${[['no','Not ridden'],['done','Ridden'],['full','Complete']].map(([v,l])=>`<button data-st="${v}" class="${st3===v?'on':''}" style="font-weight:600;padding:0 8px">${l}</button>`).join('')}</div><div class="row">${TIERS.map(t=>`<button data-t="${t}" class="${s.tier===t?'on':''}">${t}</button>`).join('')}<button data-t="" class="${s.tier?'':'on'}" style="font-weight:600">None</button></div><textarea id="u-notes" placeholder="Notes" aria-label="Notes" style="min-height:60px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:16px;background:var(--bg);color:var(--ink)">${esc(s.notes)}</textarea>`:'<small style="color:var(--mute)">View only. Add a GitHub token to edit.</small>'}`;
+ p.hidden=false;const b=c.getBoundingClientRect();
+ p.style.top=(scrollY+b.bottom+6)+'px';p.style.left=Math.max(8,Math.min(scrollX+b.left,scrollX+document.documentElement.clientWidth-246))+'px';
+ p.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.st){const v=t.dataset.st;uedit(k,v==='no'?{done:false,full:false}:v==='done'?{done:true,full:false}:{done:true,full:true})}
+  else if('t' in t.dataset)uedit(k,{tier:t.dataset.t,...(t.dataset.t?{done:true}:{})});
+  p.hidden=true};
+ const ta=p.querySelector('#u-notes');if(ta)ta.oninput=()=>{usbr[k]={...ust(k),notes:ta.value};queueUsbrSave()};
+ const off=e=>{if(!p.contains(e.target)&&!e.target.closest('.tc')){p.hidden=true;removeEventListener('pointerdown',off);renderUsbr()}};setTimeout(()=>addEventListener('pointerdown',off),0)}
+function route(){const h=location.hash,t=h==='#tiers',u=h==='#usbr';$('#v-map').hidden=t||u;$('#v-tiers').hidden=!t;$('#v-usbr').hidden=!u;$('#t-map').setAttribute('aria-current',t||u?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#t-usbr').setAttribute('aria-current',u?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(u)renderUsbr();else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
 addEventListener('hashchange',route);
 
 /* ---------- boot ---------- */
