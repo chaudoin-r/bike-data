@@ -25,6 +25,10 @@ Settings → Pages → **Source: GitHub Actions**.
    ```
    curl -X POST https://www.strava.com/oauth/token -d client_id=YOUR_CLIENT_ID -d client_secret=YOUR_CLIENT_SECRET -d code=THE_CODE -d grant_type=authorization_code
    ```
+   On Windows PowerShell, `curl` means something else. Use `curl.exe` in place of `curl`, or run:
+   ```
+   (Invoke-RestMethod -Method Post -Uri https://www.strava.com/oauth/token -Body @{client_id='YOUR_CLIENT_ID'; client_secret='YOUR_CLIENT_SECRET'; code='THE_CODE'; grant_type='authorization_code'}).refresh_token
+   ```
    Copy `refresh_token` from the response.
 
 ### 4. Make a GitHub token
@@ -51,8 +55,8 @@ Open the site, click **GitHub token**, paste the same token, and press **Save**.
 - Each run lists your activities since the last sync, queues the California bike rides, and downloads each one's GPS track.
 - Strava limits how fast data can be read (roughly 100 requests per 15 minutes and 1,000 per day). The first sync of a long history waits between batches and can run for a few hours. It stops for the day at the daily limit. Press Refresh again later and it picks up where it left off; the page shows how many rides are still queued.
 - A stretch counts as ridden when the track follows at least half of a 0.1-mile segment within 40 m, so crossing a highway doesn't count.
-- Results land in `data/rides.json`. Route statuses, tiers, priorities and notes are in `data/meta.json`. You can edit them from the page with a token, or by editing the file directly.
+- Results land in `data/rides.json`. Tiers, priorities and notes are in `data/meta.json`. Whether a route is ridden, and how much, comes only from Strava; a route counts as complete at 98%. You can edit them from the page with a token, or by editing the file directly.
 
 ## Data
-- `routes.json`: Caltrans State Highway Network (odometer layer, current alignment), for the 223 routes from the original spreadsheet, cut into 0.1-mile segments. 216 are on the current network. 19, 42, 195, 209, 224, 225 and 480 are not.
+- `routes.json`: Caltrans State Highway Network (odometer layer, current alignment), for the 223 routes I track, cut into 0.1-mile segments. 216 are on the current network. 19, 42, 195, 209, 224, 225 and 480 are not.
 - `ca.json`: California outline and county lines from US Census via `us-atlas`.

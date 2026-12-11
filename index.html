@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>California state routes ridden</title>
-<meta name="claude:search" content="A personal cycling tracker for California state highways. A map shows every state route with the stretches already ridden highlighted, beside a searchable list with a progress bar and tier rating for each route. A refresh button pulls new bike rides from Strava and matches each one to the routes it covered. Like a route-bagging or road-collecting map styled after a green highway guide sign.">
+<meta name="claude:search" content="A personal cycling tracker for California state highways, with a tier list tab ranking routes S to F. A map shows every state route with the stretches already ridden highlighted, beside a searchable list with a progress bar and tier rating for each route. A refresh button pulls new bike rides from Strava and matches each one to the routes it covered. Like a route-bagging or road-collecting map styled after a green highway guide sign.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -114,16 +114,24 @@ button,select,input,textarea{font:inherit;color:inherit}
   <div class="acts"><button class="btn go" id="s-save">Save</button><button class="btn" id="s-forget">Forget token</button><span id="s-msg"></span></div>
  </div>
 </section>
+
+<style>
+.tabs{max-width:1400px;margin:auto;display:flex;gap:6px;padding-bottom:0!important;padding-top:24px!important}
+.tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:22px;border:2px solid var(--green);color:var(--green);font-weight:800;text-decoration:none}
+.tabs a[aria-current=page]{background:var(--green);color:#fff}
+</style>
+<nav class="tabs band" aria-label="Views"><a href="#map" id="t-map" aria-current="page">Map</a><a href="#tiers" id="t-tiers">Tier list</a></nav>
+<div id="v-map">
 <main class="main band" style="padding-bottom:0">
  <div class="mapwrap">
   <div id="map" aria-label="Map of California state routes"></div>
-  <div class="legend" aria-hidden="true"><span><i style="background:var(--poppy);height:5px"></i>Ridden (GPS) or 100%</span><span><i style="background:var(--soft)"></i>Ridden per your sheet</span><span><i style="background:var(--road);height:2px"></i>Not yet</span></div>
+  <div class="legend" aria-hidden="true"><span><i style="background:var(--poppy);height:5px"></i>Ridden (Strava)</span><span><i style="background:var(--road);height:2px"></i>Not yet</span></div>
  </div>
  <aside class="side">
   <section id="detail" hidden></section>
   <div class="tools">
    <input id="q" type="search" placeholder="Search by number or place" aria-label="Search routes">
-   <div class="seg" id="filt"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="ridden">Ridden</button><button aria-pressed="false" data-f="todo">Not yet</button><button aria-pressed="false" data-f="done">100%</button></div>
+   <div class="seg" id="filt"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="ridden">Ridden</button><button aria-pressed="false" data-f="todo">Not yet</button><button aria-pressed="false" data-f="done">Complete</button></div>
    <div class="row2"><select id="sort" aria-label="Sort routes"><option value="num">Route number</option><option value="pct">Most complete</option><option value="len">Longest</option><option value="tier">Tier (S to F)</option><option value="prio">Priority (top first)</option></select><small id="count"></small></div>
   </div>
   <div id="list"></div>
@@ -163,7 +171,46 @@ footer{max-width:1400px;margin:auto;color:var(--mute);font-size:13px}
  <p>Synced bike rides that touched a state route, with the miles of new road each one added.</p>
  <div id="rides"><div class="empty">No rides synced yet.</div></div>
 </section>
-<footer class="band" style="padding-top:0">Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Starting statuses, tiers and priorities came from the original spreadsheet. Only outdoor bike rides in California are synced.</footer>
+</div>
+<style>
+#v-tiers{max-width:1400px;margin:auto}
+#v-tiers h2{font-size:clamp(28px,3vw,40px);line-height:1.05;margin:0 0 4px}
+#v-tiers>p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.tb{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin-bottom:28px}
+.tr{display:grid;grid-template-columns:96px minmax(0,1fr);border-bottom:1px solid var(--line);min-height:84px}
+.tr:last-child{border-bottom:0}
+.tl{display:grid;place-items:center;color:#fff;font-weight:800;font-size:40px;line-height:1;text-align:center;padding:8px}
+.tl small{display:block;font-size:12px;font-weight:600;opacity:.9;margin-top:4px}
+.tl.w{font-size:17px}
+.tz{display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-content:flex-start;transition:background .15s}
+.tz.over{background:color-mix(in srgb,var(--poppy) 14%,transparent)}
+.tz:empty::after{content:"Drag routes here";color:var(--mute);font-size:14px;align-self:center;padding-left:6px}
+.tc{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px 4px 4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;max-width:260px;text-align:start}
+.tc:hover{border-color:var(--green)}
+.tc .sh{width:34px;height:37px;grid-row:auto;flex:none}
+.tc span{display:flex;flex-direction:column;line-height:1.2;font-size:14px;font-weight:600;overflow:hidden}
+.tc span small{color:var(--mute);font-weight:400;font-size:12px}
+.tc span b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc.dim{opacity:.6}
+.tc.dragging{opacity:.35}
+#pick{position:absolute;z-index:1500;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:8px;display:grid;gap:6px;width:236px}
+#pick .row{display:flex;gap:4px;flex-wrap:wrap}
+#pick button{min-width:44px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:800}
+#pick button.on{background:var(--green);color:#fff;border-color:var(--green)}
+#pick .wide{width:100%;font-weight:600}
+#pick[hidden]{display:none}
+@media(max-width:600px){.tr{grid-template-columns:64px minmax(0,1fr)}.tl{font-size:30px}.tl.w{font-size:13px}.tc{max-width:100%}}
+</style>
+<section id="v-tiers" class="band" hidden>
+ <h2>Tier list</h2>
+ <p>Every route you've ranked, best to worst. Routes Strava says you've ridden but haven't ranked wait at the bottom. Drag a route to another row, or tap it to pick a tier.</p>
+ <div class="tb" id="tierboard"></div>
+ <h2>Still to ride</h2>
+ <p>Routes with no Strava miles yet, by how much you want to ride them.</p>
+ <div class="tb" id="prioboard"></div>
+</section>
+<div id="pick" hidden></div>
+<footer class="band" style="padding-top:0">Route geometry: Caltrans State Highway Network (odometer layer, current alignment). A 0.1-mile stretch counts as ridden when your track follows at least half of it within 40 m. Ridden status comes only from Strava; a route counts as complete at 98% to allow for GPS gaps at the ends. Only outdoor bike rides in California are synced.</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -203,9 +250,10 @@ async function saveMeta(){
   status('Saved to GitHub. The public site updates in a minute or two.');return}catch(e){if(e.status!==409||tries)return toast('Couldn’t save: '+e.message)}}}
 
 /* ---------- state ---------- */
-const st=r=>({done:false,full:false,tier:'',prio:'',notes:'',...(meta[r.n]||{})});
-const pct=r=>{const s=st(r);if(s.full)return 1;return r.mi?Math.min(1,r.covMi/r.mi):0};
-const ridden=r=>{const s=st(r);return !!(s.done||s.full||r.covMi>0)};
+const st=r=>{const m=meta[r.n]||{};return{tier:m.tier||'',prio:m.prio||'',notes:m.notes||''}};
+const DONE=.98;const complete=r=>r.mi>0&&r.covMi/r.mi>=DONE;
+const pct=r=>complete(r)?1:r.mi?Math.min(1,r.covMi/r.mi):0;
+const ridden=r=>r.covMi>0;
 const fromRanges=s=>{const o=[];for(const p of String(s||'').split(',')){if(!p)continue;const [a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)o.push(i)}return o};
 function recompute(){
  for(const r of R){if(r.cov)r.cov.fill(0);r.covMi=0}
@@ -237,7 +285,7 @@ function runs(r,keep){const out=[];let cur=null;
 
 /* ---------- map ---------- */
 function readColors(){const p=document.createElement('i');document.body.appendChild(p);for(const k of ['poppy','soft','road','green','land','county']){p.style.color='var(--'+k+')';colors[k]=getComputedStyle(p).color}p.remove()}
-function baseStyle(r){const s=st(r);if(s.full)return{color:colors.poppy,weight:4};if(s.done)return{color:colors.soft,weight:2.6};return{color:colors.road,weight:1.6}}
+function baseStyle(r){return complete(r)?{color:colors.poppy,weight:4}:{color:colors.road,weight:1.6}}
 function drawMap(ca){
  readColors();
  map=L.map('map',{zoomSnap:.25,preferCanvas:true,minZoom:5,maxZoom:15});
@@ -245,7 +293,7 @@ function drawMap(ca){
  rend=L.canvas({padding:.4,tolerance:7});
  const land=L.geoJSON(ca.state,{style:()=>({color:colors.green,weight:1.4,fillColor:colors.land,fillOpacity:1}),interactive:false,renderer:rend}).addTo(map);
  drawMap.cty=L.geoJSON(ca.counties,{style:()=>({color:colors.county,weight:1}),interactive:false,renderer:rend}).addTo(map);
- map.fitBounds(land.getBounds(),{padding:[10,10]});map.setMaxBounds(land.getBounds().pad(.6));
+ if($('#map').offsetWidth)map.fitBounds(land.getBounds(),{padding:[10,10]});else{map.setView([37.3,-119.4],6);drawMap.needFit=true}map.setMaxBounds(land.getBounds().pad(.6));
  drawMap.land=land;
  for(const r of R){if(!r.parts.length)continue;
   r.base=L.polyline(r.parts,{...baseStyle(r),renderer:rend,smoothFactor:1.2,lineCap:'round'}).addTo(map);
@@ -258,7 +306,7 @@ function drawCov(r){
  if(!map||!r.parts.length)return;
  if(r.over){r.over.remove();r.over=null}
  r.base.setStyle(baseStyle(r));
- if(st(r).full||!r.covMi)return;
+ if(complete(r)||!r.covMi)return;
  r.over=L.polyline(runs(r,i=>r.cov[i]),{color:colors.poppy,weight:4.5,renderer:rend,lineCap:'round',interactive:false}).addTo(map);
 }
 function restyle(){if(!map)return;readColors();drawMap.land.setStyle({color:colors.green,fillColor:colors.land});drawMap.cty.setStyle({color:colors.county});for(const r of R)drawCov(r);if(sel)highlight(byN.get(sel))}
@@ -270,21 +318,21 @@ function highlight(r){if(haloL){haloL.remove();haloL=null}if(!map||!r||!r.parts.
 /* ---------- rendering ---------- */
 const shield=n=>`<svg class="sh" viewBox="0 0 40 44" aria-hidden="true"><use href="#shield"/><text x="20" y="${String(n).length>2?25:26}" style="font-size:${String(n).length>2?12.5:15}px">${n}</text></svg>`;
 function renderStats(){
- const mapped=R.filter(r=>r.mi),tot=mapped.reduce((a,r)=>a+r.mi,0),gps=mapped.reduce((a,r)=>a+(st(r).full?r.mi:r.covMi),0);
- const rid=R.filter(ridden).length,full=R.filter(r=>pct(r)>=.999).length;
- const cells=[[rid+' / '+R.length,'Routes ridden',rid/R.length],[full,'Routes at 100%',full/R.length],[fmt(gps,0)+' mi','of '+fmt(tot,0)+' mi mapped by GPS or 100%',gps/tot],[rides.length,'Rides synced · '+ago(sstate.lastSync),null]];
+ const mapped=R.filter(r=>r.mi),tot=mapped.reduce((a,r)=>a+r.mi,0),gps=mapped.reduce((a,r)=>a+r.covMi,0);
+ const rid=R.filter(ridden).length,full=R.filter(complete).length;
+ const cells=[[rid+' / '+R.length,'Routes ridden',rid/R.length],[full,'Routes complete',full/R.length],[fmt(gps,0)+' mi','of '+fmt(tot,0)+' mi ridden',gps/tot],[rides.length,'Rides synced · '+ago(sstate.lastSync),null]];
  $('#nums').innerHTML=cells.map(([b,s,m])=>`<div class="num"><b>${esc(b)}</b><span>${esc(s)}</span>${m==null?'':`<div class="meter"><i style="width:${(m*100).toFixed(1)}%"></i></div>`}</div>`).join('');
 }
 function rowHTML(r){const s=st(r),p=pct(r),gpsP=r.mi?r.covMi/r.mi:0;
- const chip=s.tier&&ridden(r)?`<span class="chip">${esc(s.tier)}</span>`:(!ridden(r)&&s.prio?`<span class="chip p">${esc(s.prio.replace(' Priority',''))}</span>`:'');
- const sub=!r.mi?'Not on current Caltrans network':s.full?fmt(r.mi)+' mi · complete':r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi':s.done?fmt(r.mi)+' mi · ridden, no GPS match yet':fmt(r.mi)+' mi';
- const label=s.full?'100%':(r.covMi?Math.round(p*100)+'%':(s.done?'Ridden':''));
- const w=s.full?100:(r.covMi?Math.max(1,gpsP*100):(s.done?100:0));
- return `<button class="r" data-n="${r.n}" aria-current="${sel===r.n}">${shield(r.n)}<span class="nm"><b>${esc(r.loc)}${chip}</b><small>${esc(sub)}</small></span><span class="pc">${label}</span><span class="bar${!s.full&&!r.covMi&&s.done?' sheet':''}"><i style="width:${w.toFixed(1)}%"></i></span></button>`}
+ const chip=s.tier?`<span class="chip">${esc(s.tier)}</span>`:(!ridden(r)&&s.prio?`<span class="chip p">${esc(s.prio.replace(' Priority',''))}</span>`:'');
+ const sub=!r.mi?'Not on current Caltrans network':complete(r)?fmt(r.mi)+' mi · complete':r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi':fmt(r.mi)+' mi';
+ const label=r.covMi?(complete(r)?'100%':(p<.005?'<1':Math.round(p*100))+'%'):'';
+ const w=complete(r)?100:r.covMi?Math.max(1,gpsP*100):0;
+ return `<button class="r" data-n="${r.n}" aria-current="${sel===r.n}">${shield(r.n)}<span class="nm"><b>${esc(r.loc)}${chip}</b><small>${esc(sub)}</small></span><span class="pc">${label}</span><span class="bar"><i style="width:${w.toFixed(1)}%"></i></span></button>`}
 function renderList(){
  const q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
  let a=R.filter(r=>{if(q&&!(/^\d+$/.test(q)?String(r.n).startsWith(q):(r.loc.toLowerCase().includes(q)||(st(r).notes||'').toLowerCase().includes(q))))return false;
-  if(filt==='ridden')return ridden(r);if(filt==='todo')return !ridden(r);if(filt==='done')return pct(r)>=.999;return true});
+  if(filt==='ridden')return ridden(r);if(filt==='todo')return !ridden(r);if(filt==='done')return complete(r);return true});
  const ti=r=>{const t=TIERS.indexOf(st(r).tier);return ridden(r)&&t>=0?t:9},pi=r=>{const t=PRIOS.indexOf(st(r).prio);return !ridden(r)&&t>=0?t:9};
  a.sort({num:(x,y)=>x.n-y.n,pct:(x,y)=>pct(y)-pct(x)||(+ridden(y))-(+ridden(x))||x.n-y.n,len:(x,y)=>y.mi-x.mi,tier:(x,y)=>ti(x)-ti(y)||x.n-y.n,prio:(x,y)=>pi(x)-pi(y)||x.n-y.n}[so]);
  $('#list').innerHTML=a.length?a.map(rowHTML).join(''):'<p style="padding:20px;color:var(--mute)">No routes match.</p>';
@@ -295,8 +343,7 @@ function renderDetail(){
  const s=st(r),dis=canEdit()?'':'disabled',rr=rides.filter(x=>x.hits&&x.hits[r.n]).slice(0,5);
  d.hidden=false;
  d.innerHTML=`<div class="dh">${shield(r.n)}<div><h2>SR ${r.n} · ${esc(r.loc)}</h2><p>${r.mi?fmt(r.mi)+' mi on the Caltrans network':'Not on the current Caltrans network'}</p></div><button class="x" id="dx" aria-label="Close">×</button></div>
- <div class="dg"><div><div class="big">${s.full?'100%':Math.round(pct(r)*100)+'%'}</div><small style="color:var(--mute)">${fmt(s.full?r.mi:r.covMi)} mi by GPS${s.full?' (marked complete)':''}</small></div>
- <div><label class="ck"><input type="checkbox" id="d-done" ${s.done||r.covMi?'checked':''} ${r.covMi?'disabled':dis}> I've ridden this</label><label class="ck"><input type="checkbox" id="d-full" ${s.full?'checked':''} ${dis}> Ridden 100%</label></div>
+ <div class="dg"><div style="grid-column:1/3"><span class="big">${r.covMi?Math.round(pct(r)*100)+'%':'Not ridden yet'}</span> <small style="color:var(--mute)">${r.covMi?fmt(r.covMi)+' of '+fmt(r.mi)+' mi ridden on Strava':''}</small></div>
  <label>Tier (how good it was)<select id="d-tier" ${dis}><option value="">Not rated</option>${TIERS.map(t=>`<option ${s.tier===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>Priority to ride<select id="d-prio" ${dis}><option value="">None</option>${PRIOS.map(t=>`<option ${s.prio===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <textarea id="d-notes" placeholder="Notes" aria-label="Notes" ${dis}>${esc(s.notes)}</textarea></div>
@@ -309,11 +356,11 @@ function renderRides(){
  const shown=showAll?a:a.slice(0,50);
  $('#rides').innerHTML=(sstate.note?`<p style="color:var(--poppy);font-weight:600;margin:0 0 10px">${esc(sstate.note)}</p>`:'')+`<table class="stack"><thead><tr><th>Date</th><th>Ride</th><th>Routes touched</th><th style="text-align:end">Distance</th><th style="text-align:end">New road</th></tr></thead><tbody>${shown.map(x=>`<tr><td style="white-space:nowrap">${esc(x.date)}</td><td><a href="https://www.strava.com/activities/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${x.routes.map(n=>'SR '+esc(n)).join(', ')}</td><td class="n">${fmt(x.mi)} mi</td><td class="n">${fmt(x.newMi)} mi</td></tr>`).join('')}</tbody></table>`+(a.length>50?`<p><button class="rm" id="more">${showAll?'Show fewer':'Show all '+a.length+' rides'}</button></p>`:'');
 }
-const renderAll=()=>{renderStats();renderList();renderDetail();renderRides()};
+const renderAll=()=>{renderStats();renderList();renderDetail();renderRides();renderTiers()};
 function select(n,zoom=true){sel=n;const r=byN.get(n);highlight(r);renderList();renderDetail();
  if(zoom&&r&&r.base&&map)map.fitBounds(r.base.getBounds(),{padding:[30,30],maxZoom:12});
  const b=document.querySelector(`.r[data-n="${n}"]`);if(b)b.scrollIntoView({block:'nearest'});$('#detail').scrollIntoView({block:'nearest'})}
-function edit(n,patch){const r=byN.get(n);meta[n]={...st(r),...patch};drawCov(r);renderStats();renderList();renderDetail();status('Saving…');queueMetaSave()}
+function edit(n,patch){if(!canEdit()){toast('View only. Add a GitHub token to edit.');return}const r=byN.get(n);meta[n]={...st(r),...patch};drawCov(r);renderStats();renderList();renderDetail();renderTiers();status('Saving…');queueMetaSave()}
 
 /* ---------- refresh (GitHub Action) ---------- */
 let polling=false;
@@ -340,7 +387,7 @@ async function poll(t0){
  polling=false;btn.disabled=false}
 async function reloadData(){
  const [m,rd,s]=await Promise.all([loadData('data/meta.json'),loadData('data/rides.json'),loadData('data/state.json')]);
- meta=m.routes||{};rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
+ meta=m.routes||{};for(const k in meta){const v=meta[k];meta[k]={tier:v.tier||'',prio:v.prio||'',notes:v.notes||''}}rides=rd.rides||[];sstate=s||{};recompute();for(const r of R)drawCov(r);renderAll()}
 
 /* ---------- setup panel ---------- */
 function openSetup(){const p=$('#setup');p.hidden=false;$('#gear').setAttribute('aria-expanded','true');$('#s-repo').value=repo();$('#s-tok').value='';$('#s-tok').placeholder=tok()?'Saved (enter a new one to replace)':'github_pat_…';$('#s-repo').focus()}
@@ -359,16 +406,46 @@ $('#filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filt=b.da
 $('#rides').onclick=e=>{if(e.target.id==='more'){showAll=!showAll;renderRides()}};
 $('#detail').addEventListener('click',e=>{if(e.target.id==='dx'){sel=null;highlight(null);renderList();renderDetail()}});
 $('#detail').addEventListener('change',e=>{if(!sel)return;const id=e.target.id;
- if(id==='d-done')edit(sel,{done:e.target.checked,...(e.target.checked?{}:{full:false})});
- if(id==='d-full')edit(sel,{full:e.target.checked,...(e.target.checked?{done:true}:{})});
  if(id==='d-tier')edit(sel,{tier:e.target.value});
  if(id==='d-prio')edit(sel,{prio:e.target.value})});
 $('#detail').addEventListener('input',e=>{if(e.target.id!=='d-notes'||!sel)return;meta[sel]={...st(byN.get(sel)),notes:e.target.value};queueMetaSave()});
 
+
+/* ---------- tier list ---------- */
+const TCOL={S:'#d94a0a',A:'#e9822b',B:'#d9a52a',C:'#6fa34f',D:'#3c8a83',F:'#66768a'};
+const card=r=>`<button class="tc${ridden(r)?'':' dim'}" draggable="${canEdit()}" data-n="${r.n}">${shield(r.n)}<span><b>${esc(r.loc)}</b><small>${r.covMi?(pct(r)<.005?'<1':Math.round(pct(r)*100))+'% ridden':r.mi?'Not ridden on Strava':'Route retired'}</small></span></button>`;
+function renderTiers(){
+ if($('#v-tiers').hidden)return;
+ const rows=TIERS.map(t=>[t,R.filter(r=>st(r).tier===t)]);
+ const un=R.filter(r=>ridden(r)&&!st(r).tier).sort((a,b)=>b.covMi-a.covMi);
+ $('#tierboard').innerHTML=rows.map(([t,a])=>`<div class="tr"><div class="tl" style="background:${TCOL[t]}">${t}<small>${a.length}</small></div><div class="tz" data-tier="${t}">${a.sort((x,y)=>pct(y)-pct(x)||x.n-y.n).map(card).join('')}</div></div>`).join('')
+  +`<div class="tr"><div class="tl w" style="background:var(--road)">Not ranked<small>${un.length}</small></div><div class="tz" data-tier="">${un.map(card).join('')}</div></div>`;
+ const pc=['#d94a0a','#e9822b','#6fa34f','#66768a','#8a948f'];
+ $('#prioboard').innerHTML=PRIOS.map((p,i)=>{const a=R.filter(r=>!ridden(r)&&r.mi&&st(r).prio===p).sort((x,y)=>x.n-y.n);return `<div class="tr"><div class="tl w" style="background:${pc[i]}">${esc(p.replace(' Priority',''))}<small>${a.length}</small></div><div class="tz" data-prio="${esc(p)}">${a.map(card).join('')}</div></div>`}).join('');
+}
+let dragN=null;
+for(const id of ['#tierboard','#prioboard']){const b=$(id);
+ b.addEventListener('dragstart',e=>{const c=e.target.closest('.tc');if(!c)return;dragN=+c.dataset.n;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.dataset.n)});
+ b.addEventListener('dragend',e=>{const c=e.target.closest('.tc');if(c)c.classList.remove('dragging');for(const z of document.querySelectorAll('.tz.over'))z.classList.remove('over')});
+ b.addEventListener('dragover',e=>{const z=e.target.closest('.tz');if(!z||dragN==null)return;e.preventDefault();for(const o of document.querySelectorAll('.tz.over'))if(o!==z)o.classList.remove('over');z.classList.add('over')});
+ b.addEventListener('drop',e=>{const z=e.target.closest('.tz');if(!z||dragN==null)return;e.preventDefault();z.classList.remove('over');
+  if('tier' in z.dataset)edit(dragN,{tier:z.dataset.tier});else edit(dragN,{prio:z.dataset.prio});dragN=null});
+ b.addEventListener('click',e=>{const c=e.target.closest('.tc');if(c)openPick(c)});
+}
+function openPick(c){const n=+c.dataset.n,r=byN.get(n),s=st(r),p=$('#pick'),ed=canEdit();
+ p.innerHTML=`<strong>SR ${n} · ${esc(r.loc)}</strong>${ed?`<div class="row">${TIERS.map(t=>`<button data-t="${t}" class="${s.tier===t?'on':''}">${t}</button>`).join('')}<button data-t="" class="${s.tier?'':'on'}" style="font-weight:600">None</button></div>`:'<small style="color:var(--mute)">View only. Add a GitHub token to re-rank.</small>'}<button class="wide" data-go>Show on map</button>`;
+ p.hidden=false;const b=c.getBoundingClientRect();
+ p.style.top=(scrollY+b.bottom+6)+'px';p.style.left=Math.max(8,Math.min(scrollX+b.left,scrollX+document.documentElement.clientWidth-246))+'px';
+ p.onclick=e=>{const t=e.target.closest('button');if(!t)return;if('go' in t.dataset){p.hidden=true;location.hash='map';setTimeout(()=>{map&&map.invalidateSize();select(n)},60);return}edit(n,{tier:t.dataset.t});p.hidden=true};
+ const off=e=>{if(!p.contains(e.target)&&!e.target.closest('.tc')){p.hidden=true;removeEventListener('pointerdown',off)}};setTimeout(()=>addEventListener('pointerdown',off),0)}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#pick').hidden=true});
+function route(){const t=location.hash==='#tiers';$('#v-map').hidden=t;$('#v-tiers').hidden=!t;$('#t-map').setAttribute('aria-current',t?'false':'page');$('#t-tiers').setAttribute('aria-current',t?'page':'false');$('#pick').hidden=true;if(t)renderTiers();else if(map)setTimeout(()=>{map.invalidateSize();if(drawMap.needFit){drawMap.needFit=false;map.fitBounds(drawMap.land.getBounds(),{padding:[10,10]})}},30)}
+addEventListener('hashchange',route);
+
 /* ---------- boot ---------- */
 (async()=>{try{
  const [ca,d]=await Promise.all([fetch('ca.json').then(r=>r.json()),getJSON('routes.json','Loading the highway network')]);
- decodeRoutes(d);
+ decodeRoutes(d);route();
  if(window.L)drawMap(ca);else status('Map library didn’t load; the list still works.');
  await reloadData();
  $('#sync').disabled=false;
